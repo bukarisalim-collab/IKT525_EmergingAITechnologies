@@ -1,0 +1,13 @@
+{
+  "clip_model": "openai/clip-vit-base-patch32",
+  "clip_implementation": "transformers.CLIPModel non-negative cosine similarity x 100",
+  "diffusers_version": "0.31.0",
+  "transformers_version": "4.47.1",
+  "device": "cuda:0",
+  "prompts_file": "/home/coder/IKT469_DeepNeuralNetworks/IKT525_EmergingAITechnologies/Assignment1/prompts.txt",
+  "num_images_per_model": 100,
+  "inference_steps": 30,
+  "guidance_scale": 7.5,
+  "evaluation_seed": 747,
+  "smoothing": "none"
+}

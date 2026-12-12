@@ -1,0 +1,17 @@
+# Assignment 2: DBpedia text classification (Python 3.12)
+
+numpy==2.5.4
+pandas==2.3.3
+pyarrow==25.0.1
+matplotlib==3.11.2
+seaborn==0.13.2
+scikit-learn==1.9.1
+torch==2.5.1
+transformers==4.57.6
+safetensors==0.8.0
+accelerate==1.15.0
+
+# Required to run train.ipynb
+jupyter==1.1.1
+ipykernel==7.4.0
+nbconvert==7.17.2

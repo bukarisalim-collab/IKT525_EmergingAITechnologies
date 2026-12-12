@@ -1,0 +1,17 @@
+# Python 3.12 recommended
+numpy==2.5.2
+pandas==3.0.6
+pyarrow==25.0.1
+Pillow==12.3.0
+matplotlib==3.11.2
+
+# PyTorch 2.5.1 includes kernels for Tesla V100 (compute capability 7.0)
+torch==2.5.1
+torchvision==0.20.1
+
+# Keep these compatible with PyTorch 2.5.1
+diffusers==0.31.0
+transformers==4.47.1
+huggingface_hub==0.26.5
+accelerate==1.1.1
+safetensors==0.8.0

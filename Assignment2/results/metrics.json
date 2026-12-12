@@ -1,0 +1,90 @@
+{
+  "accuracy": 0.9922857142857143,
+  "macro_f1": 0.9922857740736487,
+  "per_class": {
+    "Company": {
+      "precision": 0.9779116465863453,
+      "recall": 0.974,
+      "f1": 0.9759519038076152,
+      "support": 1000
+    },
+    "EducationalInstitution": {
+      "precision": 0.993963782696177,
+      "recall": 0.988,
+      "f1": 0.9909729187562688,
+      "support": 1000
+    },
+    "Artist": {
+      "precision": 0.9821782178217822,
+      "recall": 0.992,
+      "f1": 0.9870646766169154,
+      "support": 1000
+    },
+    "Athlete": {
+      "precision": 0.9979959919839679,
+      "recall": 0.996,
+      "f1": 0.996996996996997,
+      "support": 1000
+    },
+    "OfficeHolder": {
+      "precision": 0.990990990990991,
+      "recall": 0.99,
+      "f1": 0.9904952476238119,
+      "support": 1000
+    },
+    "MeanOfTransportation": {
+      "precision": 0.9930278884462151,
+      "recall": 0.997,
+      "f1": 0.9950099800399201,
+      "support": 1000
+    },
+    "Building": {
+      "precision": 0.9820359281437125,
+      "recall": 0.984,
+      "f1": 0.983016983016983,
+      "support": 1000
+    },
+    "NaturalPlace": {
+      "precision": 0.996993987975952,
+      "recall": 0.995,
+      "f1": 0.995995995995996,
+      "support": 1000
+    },
+    "Village": {
+      "precision": 0.9970089730807578,
+      "recall": 1.0,
+      "f1": 0.9985022466300549,
+      "support": 1000
+    },
+    "Animal": {
+      "precision": 0.998,
+      "recall": 0.998,
+      "f1": 0.998,
+      "support": 1000
+    },
+    "Plant": {
+      "precision": 0.998995983935743,
+      "recall": 0.995,
+      "f1": 0.996993987975952,
+      "support": 1000
+    },
+    "Album": {
+      "precision": 0.9940239043824701,
+      "recall": 0.998,
+      "f1": 0.9960079840319361,
+      "support": 1000
+    },
+    "Film": {
+      "precision": 0.9979859013091642,
+      "recall": 0.991,
+      "f1": 0.9944806823883593,
+      "support": 1000
+    },
+    "WrittenWork": {
+      "precision": 0.9910269192422732,
+      "recall": 0.994,
+      "f1": 0.9925112331502746,
+      "support": 1000
+    }
+  }
+}

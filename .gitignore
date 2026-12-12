@@ -1,0 +1,11 @@
+/.venv
+/Bukari_assignment1.zip
+/Exercise1
+/Exercise2
+/Exercise3
+/Exercise4
+__pycache__/
+*.pt
+*.parquet
+Final_project/outputs/rank_runs/
+Final_project/outputs/train_log.txt
