@@ -63,7 +63,7 @@ def load_model(adapter_path=None):
 
 # generate function (format prompt, return only the response part)
 @torch.no_grad()
-def generate(model, tokenizer, instruction, input_text="", strategy="greedy"):
+def generate(model, tokenizer, instruction, input_text="", strategy="greedy", return_raw=False):
     prompt = build_prompt(instruction, input_text)
     inputs = tokenizer(prompt, return_tensors="pt").to(device)
 
@@ -81,7 +81,10 @@ def generate(model, tokenizer, instruction, input_text="", strategy="greedy"):
 
     # "###" starts a new section of the prompt template, so anything after it is the
     # model inventing the next example (mostly the base model, which never learned to stop)
-    return response.split("###")[0].strip()
+    cut = response.split("###")[0].strip()
+    if return_raw:
+        return cut, response.strip()
+    return cut
 
 
 def run_sampling_comparison():

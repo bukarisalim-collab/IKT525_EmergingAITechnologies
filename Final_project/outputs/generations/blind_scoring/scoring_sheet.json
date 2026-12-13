@@ -9,10 +9,10 @@
   "items": [
     {
       "item_id": "item_01",
-      "instruction": "What is the largest prime factor of 5! + 6!?",
+      "instruction": "What is the Earth’s highest mountain?",
       "input": "",
-      "reference_output": "Write 5!+6!=5!(1+6)=2*3*4*5*7. The largest prime factor of this integer is 7.",
-      "response": "The largest prime factor of 5! + 6! is 6.",
+      "reference_output": "The Earth's highest mountain is Mount Everest, it stands at an elevation of 8,848 meters (29,029 feet) above sea level. It is located in the Mahalangur mountain range in the Himalayas and lies on the border between Nepal and Tibet.",
+      "response": "The highest mountain on Earth is Mount Everest, which stands at an elevation of 8,848 meters (29,029 feet) above sea level. It is located in the Himalayas in the Himalayan Range, in the country of Nepal.",
       "score": null
     },
     {
@@ -65,10 +65,10 @@
     },
     {
       "item_id": "item_08",
-      "instruction": "What is the largest prime factor of 5! + 6!?",
+      "instruction": "What is the Earth’s highest mountain?",
       "input": "",
-      "reference_output": "Write 5!+6!=5!(1+6)=2*3*4*5*7. The largest prime factor of this integer is 7.",
-      "response": "The largest prime factor of 5! + 6! is 2.",
+      "reference_output": "The Earth's highest mountain is Mount Everest, it stands at an elevation of 8,848 meters (29,029 feet) above sea level. It is located in the Mahalangur mountain range in the Himalayas and lies on the border between Nepal and Tibet.",
+      "response": "The highest mountain on Earth is Mount Everest, which is located in the Himalayas in Nepal. It is 8,848 meters (29,029 feet) tall, making it the tallest mountain in the world. The mountain is also the highest point on the Indian subcontinent, and it is the highest point in Asia. The mountain is a popular destination for climbers and hikers, and it is a popular tourist destination in Nepal. The mountain is also a popular destination for mountaineering, as it is a challenging and dangerous mountain to climb. The mountain is also a popular destination for mountaineering, as it is a challenging and dangerous mountain to climb. The mountain is also a popular destination for mountaineering, as it is a challenging and dangerous mountain to climb. The mountain is also a popular destination for mountaineering, as it is a challenging and dangerous mountain to climb. The mountain is also a popular destination for mountaineering, as it is a challenging and dangerous mountain to climb. The mountain is also a popular destination for mountaineering, as it is a challenging and dangerous mountain to climb. The mountain is also a popular destination for mountaineering, as it is a challenging and dangerous mountain to climb. The mountain is also a popular destination for",
       "score": null
     },
     {

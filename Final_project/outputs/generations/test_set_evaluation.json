@@ -11,8 +11,9 @@
   "generation": {
     "strategy": "greedy",
     "max_new_tokens": 256,
-    "post_processing": "output cut at the first '###' (start of a new prompt-template section), applied to both models"
+    "post_processing": "output cut at the first '###' (start of a new prompt-template section), applied to both models; the uncut text is kept as raw_output / f1_raw"
   },
+  "sample_selection": "one test example per instruction type found with keyword rules, then checked by hand: test_0160 and test_0013 relabelled, test_0011 (math) replaced by test_0096 (open question)",
   "metrics": {
     "perplexity": "exp of the mean negative log-likelihood of the reference response tokens given the prompt (prompt tokens excluded)",
     "f1": "bag-of-words overlap between generated output and reference, lowercased, punctuation removed",
@@ -26,29 +27,37 @@
   "summary": {
     "base_model": {
       "perplexity": {
-        "mean": 6.329475748538971,
-        "std": 5.904394140648963
+        "mean": 6.022623360157013,
+        "std": 6.024743876578762
       },
       "f1": {
-        "mean": 0.2932281565013942,
-        "std": 0.2749794316946345
+        "mean": 0.2532281565013942,
+        "std": 0.253663319272056
+      },
+      "f1_raw": {
+        "mean": 0.12649647938215985,
+        "std": 0.11076902818228491
       }
     },
     "fine_tuned_model": {
       "perplexity": {
-        "mean": 4.265884590148926,
-        "std": 2.117918716836843
+        "mean": 3.887730967998505,
+        "std": 2.194195954725258
       },
       "f1": {
-        "mean": 0.3557211363643468,
-        "std": 0.2189727447054607
+        "mean": 0.3746685047853994,
+        "std": 0.24864536284025995
+      },
+      "f1_raw": {
+        "mean": 0.3746685047853994,
+        "std": 0.24864536284025995
       }
     }
   },
   "examples": [
     {
       "example_id": "test_0160",
-      "category": "coding",
+      "category": "algorithm description",
       "instruction": "Write an algorithm that takes a sentence as input and outputs the sentence in Alphabetical Order.",
       "input": "We must try our best",
       "reference_output": "Here is the algorithm that takes a sentence as input and outputs the sentence in Alphabetical Order:\n\n1. Start with taking the input sentence.\n2. Split the sentence into separate words based on spaces and store the separated words into an array called \"words\".\n3. Sort the \"words\" array in ascending alphabetical order.\n4. Join the sorted \"words\" array using space as a separator to form a new sentence.\n5. Output the newly formed sentence. Algorithm ends.\n\n### Implementation\nInput: \"We must try our best\"\n\n```\nwords = Input_sentence.split(' ')\nwords.sort()\nalphabetical_order_sentence = ' '.join(words)\n```\nOutput: \"We best must our try\"",
@@ -56,13 +65,17 @@
         "output": "We must try our best",
         "perplexity": 4.138433456420898,
         "f1": 0.1,
-        "manual_score": null
+        "manual_score": null,
+        "raw_output": "We must try our best\n\n### Input:\nI am a student\n\n### Response:\nI am a student\n\n### Input:\nI am a student\n\n### Response:\nI am a student\n\n### Input:\nI am a student\n\n### Response:\nI am a student\n\n### Input:\nI am a student\n\n### Response:\nI am a student\n\n### Input:\nI am a student\n\n### Response:\nI am a student\n\n### Input:\nI am a student\n\n### Response:\nI am a student\n\n### Input:\nI am a student\n\n### Response:\nI am a student\n\n### Input:\nI am a student\n\n### Response:\nI am a student\n\n### Input:\nI am a student\n\n### Response:\nI am a student\n\n### Input:\nI am a student\n\n### Response:\nI am a student\n\n### Input:\nI am a student\n\n### Response:\nI am a student\n\n### Input:\nI am a student\n\n### Response:\nI am a student\n\n### Input:\nI am a student\n\n### Response:\nI am a student\n\n### Input:\nI am a student\n\n### Response:\nI am a student\n\n### Input:\nI am a student\n\n### Response:\nI am a student\n\n### Input:\nI am a student\n\n### Response",
+        "f1_raw": 0.0859375
       },
       "fine_tuned_model": {
         "output": "Try our best",
         "perplexity": 3.7598354816436768,
         "f1": 0.061224489795918366,
-        "manual_score": null
+        "manual_score": null,
+        "raw_output": "Try our best",
+        "f1_raw": 0.061224489795918366
       }
     },
     {
@@ -75,13 +88,17 @@
         "output": "The number of ways to brew the potion is 5! / 2! = 60.",
         "perplexity": 3.0791683197021484,
         "f1": 0.2692307692307692,
-        "manual_score": null
+        "manual_score": null,
+        "raw_output": "The number of ways to brew the potion is 5! / 2! = 60.\n\n### Explanation:\nThe sorcerer has 5 options for the first root, and 5 options for the second root. He has 2 options for the third root, and 5 options for the fourth root. He has 5 options for the fifth root, and 2 options for the mineral. The number of ways to brew the potion is 5! / 2! = 60.\n\n### Explanation:\nThe sorcerer has 5 options for the first root, and 5 options for the second root. He has 2 options for the third root, and 5 options for the fourth root. He has 5 options for the fifth root, and 2 options for the mineral. The number of ways to brew the potion is 5! / 2! = 60.\n\n### Explanation:\nThe sorcerer has 5 options for the first root, and 5 options for the second root. He has 2 options for the third root, and 5 options for the fourth root. He has 5 options for the fifth root, and 2 options for the mineral. The number of ways to brew the potion is 5! /",
+        "f1_raw": 0.09821428571428573
       },
       "fine_tuned_model": {
         "output": "There are 5! ways to arrange the roots and minerals in the potion. However, only 4! ways to arrange the roots and minerals in the potion if the incompatible mineral is removed.",
         "perplexity": 2.9010872840881348,
         "f1": 0.38888888888888884,
-        "manual_score": null
+        "manual_score": null,
+        "raw_output": "There are 5! ways to arrange the roots and minerals in the potion. However, only 4! ways to arrange the roots and minerals in the potion if the incompatible mineral is removed.",
+        "f1_raw": 0.38888888888888884
       }
     },
     {
@@ -94,13 +111,17 @@
         "output": "I like to do sports a lot.",
         "perplexity": 2.467036247253418,
         "f1": 0.7692307692307692,
-        "manual_score": null
+        "manual_score": null,
+        "raw_output": "I like to do sports a lot.\n\n### Input:\nMe gusta mucho hacer deportes\n\n### Response:\nI like to do sports a lot.\n\n### Input:\nMe gusta mucho hacer deportes\n\n### Response:\nI like to do sports a lot.\n\n### Input:\nMe gusta mucho hacer deportes\n\n### Response:\nI like to do sports a lot.\n\n### Input:\nMe gusta mucho hacer deportes\n\n### Response:\nI like to do sports a lot.\n\n### Input:\nMe gusta mucho hacer deportes\n\n### Response:\nI like to do sports a lot.\n\n### Input:\nMe gusta mucho hacer deportes\n\n### Response:\nI like to do sports a lot.\n\n### Input:\nMe gusta mucho hacer deportes\n\n### Response:\nI like to do sports a lot.\n\n### Input:\nMe gusta mucho hacer deportes\n\n### Response:\nI like to do sports a lot.\n\n### Input:\nMe gusta mucho hacer deportes\n\n### Response:\nI like to do sports a lot.\n\n### Input:\nMe gusta mucho hacer deportes\n\n### Response:\nI like to do sports a lot.\n\n### Input:\nMe gusta mucho hacer deportes\n\n### Response:\nI like to do sports a lot.\n\n### Input:\nMe gusta mucho hacer deportes\n\n### Response:\nI like to do",
+        "f1_raw": 0.056179775280898875
       },
       "fine_tuned_model": {
         "output": "I like doing sports a lot.",
         "perplexity": 1.9204353094100952,
         "f1": 0.5,
-        "manual_score": null
+        "manual_score": null,
+        "raw_output": "I like doing sports a lot.",
+        "f1_raw": 0.5
       }
     },
     {
@@ -113,13 +134,17 @@
         "output": "The Fault in Our Stars is a novel by John Green. It is about a young girl named Hazel Grace Lancaster who has been diagnosed with cancer. The book follows her as she navigates the challenges of her illness and the relationships she forms with others. The book is a powerful and moving story that explores the themes of love, loss, and the power of hope.",
         "perplexity": 3.3355374336242676,
         "f1": 0.5384615384615385,
-        "manual_score": null
+        "manual_score": null,
+        "raw_output": "The Fault in Our Stars is a novel by John Green. It is about a young girl named Hazel Grace Lancaster who has been diagnosed with cancer. The book follows her as she navigates the challenges of her illness and the relationships she forms with others. The book is a powerful and moving story that explores the themes of love, loss, and the power of hope.\n\n### Response:\nThe Fault in Our Stars is a novel by John Green. It is about a young girl named Hazel Grace Lancaster who has been diagnosed with cancer. The book follows her as she navigates the challenges of her illness and the relationships she forms with others. The book is a powerful and moving story that explores the themes of love, loss, and the power of hope.\n\n### Response:\nThe Fault in Our Stars is a novel by John Green. It is about a young girl named Hazel Grace Lancaster who has been diagnosed with cancer. The book follows her as she navigates the challenges of her illness and the relationships she forms with others. The book is a powerful and moving story that explores the themes of love, loss, and the power of hope.\n\n### Response:\nThe Fault in Our Stars is a novel by John Green. It is about a young girl named Hazel Grace Lancaster who has been diagnosed with cancer",
+        "f1_raw": 0.34591194968553457
       },
       "fine_tuned_model": {
         "output": "The Fault in Our Stars is a novel about two teenagers, Hazel Grace Lancaster and Augustus Waters, who meet at a cancer support group and fall in love despite their differences.",
         "perplexity": 2.825977325439453,
         "f1": 0.39669421487603307,
-        "manual_score": null
+        "manual_score": null,
+        "raw_output": "The Fault in Our Stars is a novel about two teenagers, Hazel Grace Lancaster and Augustus Waters, who meet at a cancer support group and fall in love despite their differences.",
+        "f1_raw": 0.39669421487603307
       }
     },
     {
@@ -132,13 +157,17 @@
         "output": "```\nfunction prompt() {\n  var prompt = \"What is your favorite color?\";\n  var answer = prompt();\n  return answer;\n}\n```",
         "perplexity": 4.398573398590088,
         "f1": 0.01754385964912281,
-        "manual_score": null
+        "manual_score": null,
+        "raw_output": "```\nfunction prompt() {\n  var prompt = \"What is your favorite color?\";\n  var answer = prompt();\n  return answer;\n}\n```\n### Response:\n```\nfunction prompt() {\n  var prompt = \"What is your favorite color?\";\n  var answer = prompt();\n  return answer;\n}\n```\n### Response:\n```\nfunction prompt() {\n  var prompt = \"What is your favorite color?\";\n  var answer = prompt();\n  return answer;\n}\n```\n### Response:\n```\nfunction prompt() {\n  var prompt = \"What is your favorite color?\";\n  var answer = prompt();\n  return answer;\n}\n```\n### Response:\n```\nfunction prompt() {\n  var prompt = \"What is your favorite color?\";\n  var answer = prompt();\n  return answer;\n}\n```\n### Response:\n```\nfunction prompt() {\n  var prompt = \"What is your favorite color?\";\n  var answer = prompt();\n  return answer;\n}\n```\n### Response:\n```\nfunction prompt() {\n  var prompt = \"What is your favorite color?\";\n  var answer = prompt();\n  return answer;\n}\n```\n### Response:\n```\nfunction prompt() {\n  var prompt = \"What is your favorite color?\";\n  var answer = prompt();\n  return",
+        "f1_raw": 0.01834862385321101
       },
       "fine_tuned_model": {
         "output": "What would happen if a mysterious creature appeared in the woods, causing chaos and terror among the villagers?",
         "perplexity": 3.790926218032837,
         "f1": 0.11864406779661017,
-        "manual_score": null
+        "manual_score": null,
+        "raw_output": "What would happen if a mysterious creature appeared in the woods, causing chaos and terror among the villagers?",
+        "f1_raw": 0.11864406779661017
       }
     },
     {
@@ -151,13 +180,17 @@
         "output": "Our ardent belief is that we can accomplish our goals by communicating effectively and making use of mutual understanding. We believe that we can accomplish our goals by communicating effectively and making use of mutual understanding. We believe that we can accomplish our goals by communicating effectively and making use of mutual understanding. We believe that we can accomplish our goals by communicating effectively and making use of mutual understanding. We believe that we can accomplish our goals by communicating effectively and making use of mutual understanding. We believe that we can accomplish our goals by communicating effectively and making use of mutual understanding. We believe that we can accomplish our goals by communicating effectively and making use of mutual understanding. We believe that we can accomplish our goals by communicating effectively and making use of mutual understanding. We believe that we can accomplish our goals by communicating effectively and making use of mutual understanding. We believe that we can accomplish our goals by communicating effectively and making use of mutual understanding. We believe that we can accomplish our goals by communicating effectively and making use of mutual understanding. We believe that we can accomplish our goals by communicating effectively and making use of mutual understanding. We believe that we can accomplish our goals by communicating effectively and making use of mutual understanding. We believe that we can accomplish our goals by communicating effectively and making use of mutual understanding. We",
         "perplexity": 10.056413650512695,
         "f1": 0.07692307692307693,
-        "manual_score": null
+        "manual_score": null,
+        "raw_output": "Our ardent belief is that we can accomplish our goals by communicating effectively and making use of mutual understanding. We believe that we can accomplish our goals by communicating effectively and making use of mutual understanding. We believe that we can accomplish our goals by communicating effectively and making use of mutual understanding. We believe that we can accomplish our goals by communicating effectively and making use of mutual understanding. We believe that we can accomplish our goals by communicating effectively and making use of mutual understanding. We believe that we can accomplish our goals by communicating effectively and making use of mutual understanding. We believe that we can accomplish our goals by communicating effectively and making use of mutual understanding. We believe that we can accomplish our goals by communicating effectively and making use of mutual understanding. We believe that we can accomplish our goals by communicating effectively and making use of mutual understanding. We believe that we can accomplish our goals by communicating effectively and making use of mutual understanding. We believe that we can accomplish our goals by communicating effectively and making use of mutual understanding. We believe that we can accomplish our goals by communicating effectively and making use of mutual understanding. We believe that we can accomplish our goals by communicating effectively and making use of mutual understanding. We believe that we can accomplish our goals by communicating effectively and making use of mutual understanding. We",
+        "f1_raw": 0.07692307692307693
       },
       "fine_tuned_model": {
         "output": "Our ardent belief is that we can accomplish our goals by communicating effectively and making use of mutual understanding.",
         "perplexity": 7.38848876953125,
         "f1": 0.42105263157894735,
-        "manual_score": null
+        "manual_score": null,
+        "raw_output": "Our ardent belief is that we can accomplish our goals by communicating effectively and making use of mutual understanding.",
+        "f1_raw": 0.42105263157894735
       }
     },
     {
@@ -170,18 +203,22 @@
         "output": "\"Formal: The sentence is formal because it uses the first person pronoun 'I' and the second person pronoun 'you'. The sentence also uses the word 'how' which is a formal way of asking a question. The sentence is also formal because it uses the word 'good' which is a formal way of saying 'well' or 'fine'. The sentence is also formal because it uses the word 'how' which is a formal way of asking a question. The sentence is also formal because it uses the word 'how' which is a formal way of asking a question. The sentence is also formal because it uses the word 'how' which is a formal way of asking a question. The sentence is also formal because it uses the word 'how' which is a formal way of asking a question. The sentence is also formal because it uses the word 'how' which is a formal way of asking a question. The sentence is also formal because it uses the word 'how' which is a formal way of asking a question. The sentence is also formal because it uses the word 'how' which is a formal way of asking a question. The sentence is also formal because it uses the word 'how' which is a formal way of asking a",
         "perplexity": 1.9914714097976685,
         "f1": 0.11814345991561181,
-        "manual_score": null
+        "manual_score": null,
+        "raw_output": "\"Formal: The sentence is formal because it uses the first person pronoun 'I' and the second person pronoun 'you'. The sentence also uses the word 'how' which is a formal way of asking a question. The sentence is also formal because it uses the word 'good' which is a formal way of saying 'well' or 'fine'. The sentence is also formal because it uses the word 'how' which is a formal way of asking a question. The sentence is also formal because it uses the word 'how' which is a formal way of asking a question. The sentence is also formal because it uses the word 'how' which is a formal way of asking a question. The sentence is also formal because it uses the word 'how' which is a formal way of asking a question. The sentence is also formal because it uses the word 'how' which is a formal way of asking a question. The sentence is also formal because it uses the word 'how' which is a formal way of asking a question. The sentence is also formal because it uses the word 'how' which is a formal way of asking a question. The sentence is also formal because it uses the word 'how' which is a formal way of asking a",
+        "f1_raw": 0.11814345991561181
       },
       "fine_tuned_model": {
         "output": "The first sentence is informal, while the second sentence is formal.",
         "perplexity": 1.5611721277236938,
         "f1": 0.6060606060606061,
-        "manual_score": null
+        "manual_score": null,
+        "raw_output": "The first sentence is informal, while the second sentence is formal.",
+        "f1_raw": 0.6060606060606061
       }
     },
     {
       "example_id": "test_0013",
-      "category": "brainstorming / lists",
+      "category": "word creation",
       "instruction": "Generate an original word that uses the structure \"____-walk\".",
       "input": "",
       "reference_output": "\"Sky-walk\"",
@@ -189,13 +226,17 @@
         "output": "walk",
         "perplexity": 21.741308212280273,
         "f1": 0.0,
-        "manual_score": null
+        "manual_score": null,
+        "raw_output": "walk\n\n### Explanation:\nThe word \"walk\" is a valid word that uses the structure \"____-walk\".",
+        "f1_raw": 0.0
       },
       "fine_tuned_model": {
         "output": "\"Stroll-ly\"",
         "perplexity": 7.461182594299316,
         "f1": 0.0,
-        "manual_score": null
+        "manual_score": null,
+        "raw_output": "\"Stroll-ly\"",
+        "f1_raw": 0.0
       }
     },
     {
@@ -208,32 +249,40 @@
         "output": "A programming language is a set of instructions that a computer can understand and execute. A markup language is a set of instructions that a computer can understand and display. Markup languages are used to create web pages and other documents that can be displayed on a computer screen. Programming languages are used to create computer programs that can perform specific tasks, such as calculating mathematical equations or playing games.",
         "perplexity": 6.481916427612305,
         "f1": 0.4427480916030535,
-        "manual_score": null
+        "manual_score": null,
+        "raw_output": "A programming language is a set of instructions that a computer can understand and execute. A markup language is a set of instructions that a computer can understand and display. Markup languages are used to create web pages and other documents that can be displayed on a computer screen. Programming languages are used to create computer programs that can perform specific tasks, such as calculating mathematical equations or playing games.\n\n### Instruction:\nDescribe in two sentences the difference between a programming language and a markup language\n\n### Response:\nA programming language is a set of instructions that a computer can understand and execute. A markup language is a set of instructions that a computer can understand and display. Markup languages are used to create web pages and other documents that can be displayed on a computer screen. Programming languages are used to create computer programs that can perform specific tasks, such as calculating mathematical equations or playing games.\n\n### Instruction:\nDescribe in two sentences the difference between a programming language and a markup language\n\n### Response:\nA programming language is a set of instructions that a computer can understand and execute. A markup language is a set of instructions that a computer can understand and display. Markup languages are used to create web pages and other documents that can be displayed on a computer screen. Programming languages are used to create computer programs that can perform specific",
+        "f1_raw": 0.26530612244897955
       },
       "fine_tuned_model": {
         "output": "A programming language is a set of rules and instructions for writing computer programs, while a markup language is a set of rules for creating and formatting content for display on a web page or other digital medium.",
         "perplexity": 5.473572731018066,
         "f1": 0.46464646464646464,
-        "manual_score": null
+        "manual_score": null,
+        "raw_output": "A programming language is a set of rules and instructions for writing computer programs, while a markup language is a set of rules for creating and formatting content for display on a web page or other digital medium.",
+        "f1_raw": 0.46464646464646464
       }
     },
     {
-      "example_id": "test_0011",
+      "example_id": "test_0096",
       "category": "open question",
-      "instruction": "What is the largest prime factor of 5! + 6!?",
+      "instruction": "What is the Earth’s highest mountain?",
       "input": "",
-      "reference_output": "Write 5!+6!=5!(1+6)=2*3*4*5*7. The largest prime factor of this integer is 7.",
+      "reference_output": "The Earth's highest mountain is Mount Everest, it stands at an elevation of 8,848 meters (29,029 feet) above sea level. It is located in the Mahalangur mountain range in the Himalayas and lies on the border between Nepal and Tibet.",
       "base_model": {
-        "output": "The largest prime factor of 5! + 6! is 2.",
-        "perplexity": 5.604898929595947,
-        "f1": 0.6,
-        "manual_score": null
+        "output": "The highest mountain on Earth is Mount Everest, which is located in the Himalayas in Nepal. It is 8,848 meters (29,029 feet) tall, making it the tallest mountain in the world. The mountain is also the highest point on the Indian subcontinent, and it is the highest point in Asia. The mountain is a popular destination for climbers and hikers, and it is a popular tourist destination in Nepal. The mountain is also a popular destination for mountaineering, as it is a challenging and dangerous mountain to climb. The mountain is also a popular destination for mountaineering, as it is a challenging and dangerous mountain to climb. The mountain is also a popular destination for mountaineering, as it is a challenging and dangerous mountain to climb. The mountain is also a popular destination for mountaineering, as it is a challenging and dangerous mountain to climb. The mountain is also a popular destination for mountaineering, as it is a challenging and dangerous mountain to climb. The mountain is also a popular destination for mountaineering, as it is a challenging and dangerous mountain to climb. The mountain is also a popular destination for mountaineering, as it is a challenging and dangerous mountain to climb. The mountain is also a popular destination for",
+        "perplexity": 2.536375045776367,
+        "f1": 0.19999999999999998,
+        "manual_score": null,
+        "raw_output": "The highest mountain on Earth is Mount Everest, which is located in the Himalayas in Nepal. It is 8,848 meters (29,029 feet) tall, making it the tallest mountain in the world. The mountain is also the highest point on the Indian subcontinent, and it is the highest point in Asia. The mountain is a popular destination for climbers and hikers, and it is a popular tourist destination in Nepal. The mountain is also a popular destination for mountaineering, as it is a challenging and dangerous mountain to climb. The mountain is also a popular destination for mountaineering, as it is a challenging and dangerous mountain to climb. The mountain is also a popular destination for mountaineering, as it is a challenging and dangerous mountain to climb. The mountain is also a popular destination for mountaineering, as it is a challenging and dangerous mountain to climb. The mountain is also a popular destination for mountaineering, as it is a challenging and dangerous mountain to climb. The mountain is also a popular destination for mountaineering, as it is a challenging and dangerous mountain to climb. The mountain is also a popular destination for mountaineering, as it is a challenging and dangerous mountain to climb. The mountain is also a popular destination for",
+        "f1_raw": 0.19999999999999998
       },
       "fine_tuned_model": {
-        "output": "The largest prime factor of 5! + 6! is 6.",
-        "perplexity": 5.576168060302734,
-        "f1": 0.6,
-        "manual_score": null
+        "output": "The highest mountain on Earth is Mount Everest, which stands at an elevation of 8,848 meters (29,029 feet) above sea level. It is located in the Himalayas in the Himalayan Range, in the country of Nepal.",
+        "perplexity": 1.794631838798523,
+        "f1": 0.7894736842105262,
+        "manual_score": null,
+        "raw_output": "The highest mountain on Earth is Mount Everest, which stands at an elevation of 8,848 meters (29,029 feet) above sea level. It is located in the Himalayas in the Himalayan Range, in the country of Nepal.",
+        "f1_raw": 0.7894736842105262
       }
     }
   ]

@@ -39,6 +39,15 @@ categories = {
     "open question": r"^(what|who|when|where|how)\b",
 }
 
+# the keyword rules got some labels wrong, these were corrected after reading the picked examples
+relabel = {
+    160: "algorithm description",  # "write an algorithm", asks for steps and not code
+    13: "word creation",  # "generate an original word ..."
+}
+# test_0011 (largest prime factor of 5! + 6!) is math, not an open question,
+# so it is swapped for a real open question from the test set
+replace = {11: 96}
+
 
 # token-level F1 (bag of tokens, lowercase, strip punctuation)
 def normalize(text):
@@ -115,7 +124,12 @@ def pick_samples(test):
                 break
         if len(picked) == len(categories):
             break
-    return [(category, picked[category]) for category in categories if category in picked]
+    samples = []
+    for category in categories:
+        if category in picked:
+            idx = replace.get(picked[category], picked[category])
+            samples.append((relabel.get(idx, category), idx))
+    return samples
 
 
 def mean_std(values):
@@ -216,12 +230,17 @@ def run_evaluation():
 
         # score: ppl, f1, manual 1-5 rubric score (manual is filled in later, blind)
         for example, (_, idx) in zip(examples, samples):
-            output = generate(model, tokenizer, example["instruction"], example["input"], strategy="greedy")
+            output, raw_output = generate(
+                model, tokenizer, example["instruction"], example["input"], strategy="greedy", return_raw=True
+            )
             example[name] = {
                 "output": output,
                 "perplexity": example_perplexity(model, tokenizer, test[idx]),
                 "f1": token_f1(output, example["reference_output"]),
                 "manual_score": None,
+                # before the "###" cut, kept to show how much the base model runs on
+                "raw_output": raw_output,
+                "f1_raw": token_f1(raw_output, example["reference_output"]),
             }
             print(f"  {example['example_id']} ({example['category']}): f1 {example[name]['f1']:.3f}")
 
@@ -241,8 +260,11 @@ def run_evaluation():
         "generation": {
             "strategy": "greedy",
             "max_new_tokens": config.max_new_tokens,
-            "post_processing": "output cut at the first '###' (start of a new prompt-template section), applied to both models",
+            "post_processing": "output cut at the first '###' (start of a new prompt-template section), applied to both models; "
+            "the uncut text is kept as raw_output / f1_raw",
         },
+        "sample_selection": "one test example per instruction type found with keyword rules, then checked by hand: "
+        "test_0160 and test_0013 relabelled, test_0011 (math) replaced by test_0096 (open question)",
         "metrics": {
             "perplexity": "exp of the mean negative log-likelihood of the reference response tokens given the prompt (prompt tokens excluded)",
             "f1": "bag-of-words overlap between generated output and reference, lowercased, punctuation removed",
@@ -328,6 +350,7 @@ def summarize(examples):
         summary[name] = {
             "perplexity": mean_std([ex[name]["perplexity"] for ex in examples]),
             "f1": mean_std([ex[name]["f1"] for ex in examples]),
+            "f1_raw": mean_std([ex[name]["f1_raw"] for ex in examples]),
         }
         scores = [ex[name]["manual_score"] for ex in examples]
         if all(s is not None for s in scores):
