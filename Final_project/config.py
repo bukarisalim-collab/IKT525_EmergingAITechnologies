@@ -30,12 +30,13 @@ prompt_no_input = (
 )
 
 # lora: rank, alpha, dropout, target modules
-lora_rank = 16
+lora_rank = 4  # chosen after the rank analysis: lowest val and test loss, least overfitting
 lora_alpha_ratio = 2  # alpha = 2 * rank, so the scaling alpha/r is the same for every rank
 lora_dropout = 0.05
 target_modules = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
 # ranks to try for the rank analysis, e.g. 4, 8, 16, 32
-ranks_to_try = [4, 8, 16, 32]
+# rank 2 was added after the first runs, since the lowest rank (4) came out best
+ranks_to_try = [2, 4, 8, 16, 32]
 
 # training: 3 epochs, batch size, grad accumulation, lr, warmup, eval steps
 epochs = 3

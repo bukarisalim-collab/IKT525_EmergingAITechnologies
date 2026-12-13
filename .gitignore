@@ -8,4 +8,4 @@ __pycache__/
 *.pt
 *.parquet
 Final_project/outputs/rank_runs/
-Final_project/outputs/train_log.txt
+Final_project/outputs/train_log*.txt
