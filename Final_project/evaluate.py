@@ -148,6 +148,32 @@ def rank_perplexities():
 
     with open(config.runs_dir / "test_perplexity.json", "w") as f:
         json.dump(results, f, indent=2)
+    write_rank_summary()
+
+
+def write_rank_summary():
+    # one file with everything the rank analysis needs, rank_runs/ itself is not submitted
+    with open(config.runs_dir / "test_perplexity.json") as f:
+        test_ppl = json.load(f)
+
+    runs = []
+    for rank in config.ranks_to_try:
+        with open(config.runs_dir / f"rank_{rank}" / "results.json") as f:
+            results = json.load(f)
+        with open(config.runs_dir / f"rank_{rank}" / "history.json") as f:
+            history = json.load(f)
+        results["final_val_loss"] = history["val"][-1]["loss"]
+        results["test_perplexity"] = test_ppl[f"rank_{rank}"]
+        runs.append(results)
+
+    summary = {
+        "chosen_rank": config.lora_rank,
+        "note": "ranks 4, 8, 16, 32 were planned up front; rank 2 was added afterwards because the lowest rank (4) came out best",
+        "base_model": {"val_loss": history["val"][0]["loss"], "test_perplexity": test_ppl["base_model"]},
+        "runs": runs,
+    }
+    save_json(summary, config.output_dir / "rank_analysis.json")
+    print(f"saved {config.output_dir / 'rank_analysis.json'}")
 
 
 def run_evaluation():
