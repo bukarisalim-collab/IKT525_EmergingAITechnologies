@@ -1,0 +1,72 @@
+[
+  {
+    "example_id": "ood_01",
+    "category": "factual question",
+    "instruction": "Why does a metal spoon feel colder than a wooden spoon when both have been lying in the same room?",
+    "input": "",
+    "good_answer": "Both are at the same temperature; metal conducts heat away from the hand much faster than wood, so it feels colder."
+  },
+  {
+    "example_id": "ood_02",
+    "category": "creative writing with constraint",
+    "instruction": "Write a four-line poem about a robot that is afraid of the dark. Lines 1 and 2 must rhyme, and lines 3 and 4 must rhyme.",
+    "input": "",
+    "good_answer": "Exactly four lines, AABB rhyme scheme, about a robot afraid of the dark."
+  },
+  {
+    "example_id": "ood_03",
+    "category": "logical reasoning",
+    "instruction": "Anna is taller than Ben. Ben is taller than Clara. Clara is taller than David. Who is the second shortest? Explain your reasoning.",
+    "input": "",
+    "good_answer": "Clara. Order from tallest: Anna > Ben > Clara > David, so David is shortest and Clara second shortest."
+  },
+  {
+    "example_id": "ood_04",
+    "category": "math word problem",
+    "instruction": "A train leaves at 14:35 and the trip takes 2 hours and 50 minutes. What time does it arrive?",
+    "input": "",
+    "good_answer": "17:25"
+  },
+  {
+    "example_id": "ood_05",
+    "category": "coding",
+    "instruction": "Write a Python function that takes a list of words and returns a dictionary mapping each first letter to the words that start with it.",
+    "input": "",
+    "good_answer": "A working function, e.g. loop over the words and append each to result[word[0]] (using setdefault or defaultdict); ['apple', 'avocado', 'banana'] -> {'a': ['apple', 'avocado'], 'b': ['banana']}."
+  },
+  {
+    "example_id": "ood_06",
+    "category": "debugging",
+    "instruction": "Find the bug in this Python function and fix it.",
+    "input": "def average(numbers):\n    total = 0\n    for i in range(1, len(numbers)):\n        total += numbers[i]\n    return total / len(numbers)",
+    "good_answer": "The loop starts at index 1 and skips the first number; fix with range(len(numbers)) or sum(numbers)."
+  },
+  {
+    "example_id": "ood_07",
+    "category": "summarization",
+    "instruction": "Summarize this local news story in one sentence that mentions the town and the number of items borrowed.",
+    "input": "Last spring, the public library in Eikvik started lending more than books. Residents can now borrow drills, sewing machines, camping tents and board games for up to two weeks, using the same library card. The idea came from a survey in which many people said they owned tools they used only once or twice a year. In the first month, over 400 items were borrowed, and the library has already ordered more ladders and pressure washers because the waiting lists grew so long.",
+    "good_answer": "One sentence that names Eikvik and the 400+ borrowed items, e.g. the Eikvik library now lends tools and other items, and over 400 were borrowed in the first month."
+  },
+  {
+    "example_id": "ood_08",
+    "category": "information extraction (JSON)",
+    "instruction": "List every date in the email together with what happens on that date. Return the answer as a JSON list with the keys \"date\" and \"event\".",
+    "input": "Hi team,\n\nQuick update on the website redesign. The first draft of the new design must be ready by March 3. We will present it to the client on March 10, and the final version goes live on April 1. Let me know if any of these dates are a problem.\n\nBest,\nMaria",
+    "good_answer": "Valid JSON with exactly three entries: March 3 (first draft ready), March 10 (client presentation), April 1 (final version goes live)."
+  },
+  {
+    "example_id": "ood_09",
+    "category": "planning with format constraint",
+    "instruction": "Make a 3-day study plan for a linear algebra exam. Use exactly one bullet point per day.",
+    "input": "",
+    "good_answer": "Exactly three bullet points, one per day, in a sensible order (e.g. vectors/matrices, then systems/determinants, then eigenvalues and practice exam)."
+  },
+  {
+    "example_id": "ood_10",
+    "category": "explanation for an audience",
+    "instruction": "Explain to a 10-year-old how a chatbot like ChatGPT can answer questions, in at most three sentences.",
+    "input": "",
+    "good_answer": "At most three sentences, simple words, factually correct (it learned from huge amounts of text and writes an answer by predicting one word at a time)."
+  }
+]
