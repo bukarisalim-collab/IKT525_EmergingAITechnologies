@@ -77,7 +77,11 @@ def generate(model, tokenizer, instruction, input_text="", strategy="greedy"):
 
     # the output contains the prompt as well, cut it off
     new_tokens = output_ids[0, inputs["input_ids"].shape[1]:]
-    return tokenizer.decode(new_tokens, skip_special_tokens=True).strip()
+    response = tokenizer.decode(new_tokens, skip_special_tokens=True)
+
+    # "###" starts a new section of the prompt template, so anything after it is the
+    # model inventing the next example (mostly the base model, which never learned to stop)
+    return response.split("###")[0].strip()
 
 
 def run_sampling_comparison():

@@ -238,7 +238,11 @@ def run_evaluation():
             "best_step": checkpoint["step"],
             "val_loss": checkpoint["val_loss"],
         },
-        "generation": {"strategy": "greedy", "max_new_tokens": config.max_new_tokens},
+        "generation": {
+            "strategy": "greedy",
+            "max_new_tokens": config.max_new_tokens,
+            "post_processing": "output cut at the first '###' (start of a new prompt-template section), applied to both models",
+        },
         "metrics": {
             "perplexity": "exp of the mean negative log-likelihood of the reference response tokens given the prompt (prompt tokens excluded)",
             "f1": "bag-of-words overlap between generated output and reference, lowercased, punctuation removed",

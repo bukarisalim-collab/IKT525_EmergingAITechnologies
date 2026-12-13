@@ -10,7 +10,8 @@
   },
   "generation": {
     "strategy": "greedy",
-    "max_new_tokens": 256
+    "max_new_tokens": 256,
+    "post_processing": "output cut at the first '###' (start of a new prompt-template section), applied to both models"
   },
   "metrics": {
     "perplexity": "exp of the mean negative log-likelihood of the reference response tokens given the prompt (prompt tokens excluded)",
@@ -29,8 +30,8 @@
         "std": 5.904394140648963
       },
       "f1": {
-        "mean": 0.11363933652501698,
-        "std": 0.10873241577311009
+        "mean": 0.2932281565013942,
+        "std": 0.2749794316946345
       }
     },
     "fine_tuned_model": {
@@ -52,9 +53,9 @@
       "input": "We must try our best",
       "reference_output": "Here is the algorithm that takes a sentence as input and outputs the sentence in Alphabetical Order:\n\n1. Start with taking the input sentence.\n2. Split the sentence into separate words based on spaces and store the separated words into an array called \"words\".\n3. Sort the \"words\" array in ascending alphabetical order.\n4. Join the sorted \"words\" array using space as a separator to form a new sentence.\n5. Output the newly formed sentence. Algorithm ends.\n\n### Implementation\nInput: \"We must try our best\"\n\n```\nwords = Input_sentence.split(' ')\nwords.sort()\nalphabetical_order_sentence = ' '.join(words)\n```\nOutput: \"We best must our try\"",
       "base_model": {
-        "output": "We must try our best\n\n### Input:\nI am a student\n\n### Response:\nI am a student\n\n### Input:\nI am a student\n\n### Response:\nI am a student\n\n### Input:\nI am a student\n\n### Response:\nI am a student\n\n### Input:\nI am a student\n\n### Response:\nI am a student\n\n### Input:\nI am a student\n\n### Response:\nI am a student\n\n### Input:\nI am a student\n\n### Response:\nI am a student\n\n### Input:\nI am a student\n\n### Response:\nI am a student\n\n### Input:\nI am a student\n\n### Response:\nI am a student\n\n### Input:\nI am a student\n\n### Response:\nI am a student\n\n### Input:\nI am a student\n\n### Response:\nI am a student\n\n### Input:\nI am a student\n\n### Response:\nI am a student\n\n### Input:\nI am a student\n\n### Response:\nI am a student\n\n### Input:\nI am a student\n\n### Response:\nI am a student\n\n### Input:\nI am a student\n\n### Response:\nI am a student\n\n### Input:\nI am a student\n\n### Response:\nI am a student\n\n### Input:\nI am a student\n\n### Response",
+        "output": "We must try our best",
         "perplexity": 4.138433456420898,
-        "f1": 0.0859375,
+        "f1": 0.1,
         "manual_score": null
       },
       "fine_tuned_model": {
@@ -71,9 +72,9 @@
       "input": "",
       "reference_output": "There are three roots and five minerals, meaning 3 * 5 = 15 possible combinations of roots and minerals. However, two of them are not valid, therefore there are 15 - 2 = 13 possible ways in which the sorcerer can brew his potion.",
       "base_model": {
-        "output": "The number of ways to brew the potion is 5! / 2! = 60.\n\n### Explanation:\nThe sorcerer has 5 options for the first root, and 5 options for the second root. He has 2 options for the third root, and 5 options for the fourth root. He has 5 options for the fifth root, and 2 options for the mineral. The number of ways to brew the potion is 5! / 2! = 60.\n\n### Explanation:\nThe sorcerer has 5 options for the first root, and 5 options for the second root. He has 2 options for the third root, and 5 options for the fourth root. He has 5 options for the fifth root, and 2 options for the mineral. The number of ways to brew the potion is 5! / 2! = 60.\n\n### Explanation:\nThe sorcerer has 5 options for the first root, and 5 options for the second root. He has 2 options for the third root, and 5 options for the fourth root. He has 5 options for the fifth root, and 2 options for the mineral. The number of ways to brew the potion is 5! /",
+        "output": "The number of ways to brew the potion is 5! / 2! = 60.",
         "perplexity": 3.0791683197021484,
-        "f1": 0.09821428571428573,
+        "f1": 0.2692307692307692,
         "manual_score": null
       },
       "fine_tuned_model": {
@@ -90,9 +91,9 @@
       "input": "Me gusta mucho hacer deportes",
       "reference_output": "I really like to do sports.",
       "base_model": {
-        "output": "I like to do sports a lot.\n\n### Input:\nMe gusta mucho hacer deportes\n\n### Response:\nI like to do sports a lot.\n\n### Input:\nMe gusta mucho hacer deportes\n\n### Response:\nI like to do sports a lot.\n\n### Input:\nMe gusta mucho hacer deportes\n\n### Response:\nI like to do sports a lot.\n\n### Input:\nMe gusta mucho hacer deportes\n\n### Response:\nI like to do sports a lot.\n\n### Input:\nMe gusta mucho hacer deportes\n\n### Response:\nI like to do sports a lot.\n\n### Input:\nMe gusta mucho hacer deportes\n\n### Response:\nI like to do sports a lot.\n\n### Input:\nMe gusta mucho hacer deportes\n\n### Response:\nI like to do sports a lot.\n\n### Input:\nMe gusta mucho hacer deportes\n\n### Response:\nI like to do sports a lot.\n\n### Input:\nMe gusta mucho hacer deportes\n\n### Response:\nI like to do sports a lot.\n\n### Input:\nMe gusta mucho hacer deportes\n\n### Response:\nI like to do sports a lot.\n\n### Input:\nMe gusta mucho hacer deportes\n\n### Response:\nI like to do sports a lot.\n\n### Input:\nMe gusta mucho hacer deportes\n\n### Response:\nI like to do",
+        "output": "I like to do sports a lot.",
         "perplexity": 2.467036247253418,
-        "f1": 0.056179775280898875,
+        "f1": 0.7692307692307692,
         "manual_score": null
       },
       "fine_tuned_model": {
@@ -109,9 +110,9 @@
       "input": "The Fault in Our Stars by John Green",
       "reference_output": "The Fault in Our Stars is a novel by John Green that tells the story of Hazel Grace Lancaster, a teenager with terminal cancer, who falls in love with Augustus Waters, a former basketball player and cancer survivor. The novel explores themes such as the meaning of life, love, and suffering, as Hazel and Augustus navigate their relationship and face the harsh realities of their illnesses. At its core, the book is a poignant and heartfelt coming-of-age story about two young people who find strength and hope in each other.",
       "base_model": {
-        "output": "The Fault in Our Stars is a novel by John Green. It is about a young girl named Hazel Grace Lancaster who has been diagnosed with cancer. The book follows her as she navigates the challenges of her illness and the relationships she forms with others. The book is a powerful and moving story that explores the themes of love, loss, and the power of hope.\n\n### Response:\nThe Fault in Our Stars is a novel by John Green. It is about a young girl named Hazel Grace Lancaster who has been diagnosed with cancer. The book follows her as she navigates the challenges of her illness and the relationships she forms with others. The book is a powerful and moving story that explores the themes of love, loss, and the power of hope.\n\n### Response:\nThe Fault in Our Stars is a novel by John Green. It is about a young girl named Hazel Grace Lancaster who has been diagnosed with cancer. The book follows her as she navigates the challenges of her illness and the relationships she forms with others. The book is a powerful and moving story that explores the themes of love, loss, and the power of hope.\n\n### Response:\nThe Fault in Our Stars is a novel by John Green. It is about a young girl named Hazel Grace Lancaster who has been diagnosed with cancer",
+        "output": "The Fault in Our Stars is a novel by John Green. It is about a young girl named Hazel Grace Lancaster who has been diagnosed with cancer. The book follows her as she navigates the challenges of her illness and the relationships she forms with others. The book is a powerful and moving story that explores the themes of love, loss, and the power of hope.",
         "perplexity": 3.3355374336242676,
-        "f1": 0.34591194968553457,
+        "f1": 0.5384615384615385,
         "manual_score": null
       },
       "fine_tuned_model": {
@@ -128,9 +129,9 @@
       "input": "",
       "reference_output": "Once upon a time, in a far off land, there lived a young boy named Jack. Jack lived a simple life with his mother in a small cottage at the edge of the forest. Despite their hardships, Jack and his mother were happy, always finding joy in the little things. But one day, Jack's adventurous spirit led him on a journey that would change his life forever. What happened when Jack ventured into the forest, and what secrets did he uncover? The story unfolds as Jack faces challenges, meets new friends, and discovers the true meaning of courage and kindness.",
       "base_model": {
-        "output": "```\nfunction prompt() {\n  var prompt = \"What is your favorite color?\";\n  var answer = prompt();\n  return answer;\n}\n```\n### Response:\n```\nfunction prompt() {\n  var prompt = \"What is your favorite color?\";\n  var answer = prompt();\n  return answer;\n}\n```\n### Response:\n```\nfunction prompt() {\n  var prompt = \"What is your favorite color?\";\n  var answer = prompt();\n  return answer;\n}\n```\n### Response:\n```\nfunction prompt() {\n  var prompt = \"What is your favorite color?\";\n  var answer = prompt();\n  return answer;\n}\n```\n### Response:\n```\nfunction prompt() {\n  var prompt = \"What is your favorite color?\";\n  var answer = prompt();\n  return answer;\n}\n```\n### Response:\n```\nfunction prompt() {\n  var prompt = \"What is your favorite color?\";\n  var answer = prompt();\n  return answer;\n}\n```\n### Response:\n```\nfunction prompt() {\n  var prompt = \"What is your favorite color?\";\n  var answer = prompt();\n  return answer;\n}\n```\n### Response:\n```\nfunction prompt() {\n  var prompt = \"What is your favorite color?\";\n  var answer = prompt();\n  return",
+        "output": "```\nfunction prompt() {\n  var prompt = \"What is your favorite color?\";\n  var answer = prompt();\n  return answer;\n}\n```",
         "perplexity": 4.398573398590088,
-        "f1": 0.01834862385321101,
+        "f1": 0.01754385964912281,
         "manual_score": null
       },
       "fine_tuned_model": {
@@ -185,7 +186,7 @@
       "input": "",
       "reference_output": "\"Sky-walk\"",
       "base_model": {
-        "output": "walk\n\n### Explanation:\nThe word \"walk\" is a valid word that uses the structure \"____-walk\".",
+        "output": "walk",
         "perplexity": 21.741308212280273,
         "f1": 0.0,
         "manual_score": null
@@ -204,9 +205,9 @@
       "input": "",
       "reference_output": "A programming language is a set of instructions and commands used to create software programs and control the behavior of devices, whereas a markup language is used to annotate text and manipulate the visual presentation or format of documents. In other words, while a programming language is meant for computation and functionality, a markup language is designed for presentation and layout.",
       "base_model": {
-        "output": "A programming language is a set of instructions that a computer can understand and execute. A markup language is a set of instructions that a computer can understand and display. Markup languages are used to create web pages and other documents that can be displayed on a computer screen. Programming languages are used to create computer programs that can perform specific tasks, such as calculating mathematical equations or playing games.\n\n### Instruction:\nDescribe in two sentences the difference between a programming language and a markup language\n\n### Response:\nA programming language is a set of instructions that a computer can understand and execute. A markup language is a set of instructions that a computer can understand and display. Markup languages are used to create web pages and other documents that can be displayed on a computer screen. Programming languages are used to create computer programs that can perform specific tasks, such as calculating mathematical equations or playing games.\n\n### Instruction:\nDescribe in two sentences the difference between a programming language and a markup language\n\n### Response:\nA programming language is a set of instructions that a computer can understand and execute. A markup language is a set of instructions that a computer can understand and display. Markup languages are used to create web pages and other documents that can be displayed on a computer screen. Programming languages are used to create computer programs that can perform specific",
+        "output": "A programming language is a set of instructions that a computer can understand and execute. A markup language is a set of instructions that a computer can understand and display. Markup languages are used to create web pages and other documents that can be displayed on a computer screen. Programming languages are used to create computer programs that can perform specific tasks, such as calculating mathematical equations or playing games.",
         "perplexity": 6.481916427612305,
-        "f1": 0.26530612244897955,
+        "f1": 0.4427480916030535,
         "manual_score": null
       },
       "fine_tuned_model": {
@@ -223,9 +224,9 @@
       "input": "",
       "reference_output": "Write 5!+6!=5!(1+6)=2*3*4*5*7. The largest prime factor of this integer is 7.",
       "base_model": {
-        "output": "The largest prime factor of 5! + 6! is 2.\n\n### Explanation:\nThe largest prime factor of 5! + 6! is 2 because 2 is the largest prime factor of 5! and 6!.\n\n### Explanation:\nThe largest prime factor of 5! + 6! is 2 because 2 is the largest prime factor of 5! and 6!.\n\n### Explanation:\nThe largest prime factor of 5! + 6! is 2 because 2 is the largest prime factor of 5! and 6!.\n\n### Explanation:\nThe largest prime factor of 5! + 6! is 2 because 2 is the largest prime factor of 5! and 6!.\n\n### Explanation:\nThe largest prime factor of 5! + 6! is 2 because 2 is the largest prime factor of 5! and 6!.\n\n### Explanation:\nThe largest prime factor of 5! + 6! is 2 because 2 is the largest prime factor of 5! and 6!.\n\n### Explanation:\nThe largest prime factor of 5! + 6! is 2 because 2 is the largest prime factor of 5! and 6!.\n\n### Explanation",
+        "output": "The largest prime factor of 5! + 6! is 2.",
         "perplexity": 5.604898929595947,
-        "f1": 0.07142857142857142,
+        "f1": 0.6,
         "manual_score": null
       },
       "fine_tuned_model": {
