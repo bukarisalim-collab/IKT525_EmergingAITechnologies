@@ -25,7 +25,47 @@
     "repetition",
     "off-topic"
   ],
-  "summary": null,
+  "summary": {
+    "greedy": {
+      "manual_score": {
+        "mean": 1.9,
+        "std": 0.9944289260117531
+      },
+      "failure_counts": {
+        "instruction misunderstanding": 9,
+        "incomplete response": 2,
+        "hallucination": 3,
+        "repetition": 3,
+        "off-topic": 0
+      }
+    },
+    "temperature_0.7": {
+      "manual_score": {
+        "mean": 2.2,
+        "std": 1.0327955589886444
+      },
+      "failure_counts": {
+        "instruction misunderstanding": 9,
+        "incomplete response": 1,
+        "hallucination": 1,
+        "repetition": 1,
+        "off-topic": 1
+      }
+    },
+    "top_p_0.9": {
+      "manual_score": {
+        "mean": 1.3,
+        "std": 0.48304589153964794
+      },
+      "failure_counts": {
+        "instruction misunderstanding": 10,
+        "incomplete response": 4,
+        "hallucination": 5,
+        "repetition": 2,
+        "off-topic": 1
+      }
+    }
+  },
   "examples": [
     {
       "example_id": "ood_01",
@@ -36,21 +76,29 @@
       "outputs": {
         "greedy": {
           "output": "When a metal spoon and a wooden spoon are placed in the same room, the metal spoon will feel colder than the wooden spoon because the metal spoon is made of a material that conducts heat more efficiently than wood. This is because metals have a higher thermal conductivity than wood, which means that heat can easily flow through the metal, transferring it to the surrounding air. On the other hand, wood is a poor conductor of heat, so it takes longer for the heat to transfer from the spoon to the air.",
-          "manual_score": null,
-          "failure_types": [],
-          "notes": ""
+          "manual_score": 3,
+          "failure_types": [
+            "instruction misunderstanding"
+          ],
+          "notes": "Correctly notes metal has higher thermal conductivity than wood, but attributes it to heat transferring to the surrounding air rather than drawing heat away from the person's hand."
         },
         "temperature_0.7": {
           "output": "When a metal spoon and a wooden spoon are placed in the same room, they absorb heat from the surrounding air. The metal spoon conducts this heat to its core, which is warmed up and then radiates heat through the spoon. As a result, the metal spoon feels colder than the wooden spoon. \n\nOn the other hand, the wooden spoon contains more heat-absorbing molecules, such as cellulose and lignin, which help to maintain a constant temperature within the spoon. Thus, the wooden spoon feels warmer than the metal spoon, even if it is placed in the same room.",
-          "manual_score": null,
-          "failure_types": [],
-          "notes": ""
+          "manual_score": 2,
+          "failure_types": [
+            "hallucination",
+            "instruction misunderstanding"
+          ],
+          "notes": "Gets the physics backwards—claims metal warms up and radiates heat while wood absorbs heat and feels warmer—and misses that it's about heat transfer from the person's hand."
         },
         "top_p_0.9": {
           "output": "When you place a metal spoon in water, you'll feel a sudden drop in temperature because the metal's material is quite cold. Water molecules are attracted to the metal, and this causes the spoon to feel colder. Once the spoon is in water, the water molecules become warmer, which causes the metal to become colder. On the other hand, if you place a wooden spoon in water, you'll feel a gradual rise in temperature as the metal is insulated by the water molecules. Once the spoon is in water, the water molecules move away from it, causing the wooden spoon to feel warmer.",
-          "manual_score": null,
-          "failure_types": [],
-          "notes": ""
+          "manual_score": 1,
+          "failure_types": [
+            "hallucination",
+            "instruction misunderstanding"
+          ],
+          "notes": "Talks about putting spoons in water instead of lying in the same room, and makes up false thermal/molecular behavior."
         }
       }
     },
@@ -63,21 +111,27 @@
       "outputs": {
         "greedy": {
           "output": "In the dark, the robot trembles, afraid of the unknown. \nIts circuits hum, its lights flicker, as it waits for the dawn. \nBut the robot's heart is strong, and it will not fear the dark.",
-          "manual_score": null,
-          "failure_types": [],
-          "notes": ""
+          "manual_score": 1,
+          "failure_types": [
+            "instruction misunderstanding"
+          ],
+          "notes": "Only 3 lines instead of 4, does not follow an AABB rhyme scheme (unknown/dawn/dark), and ends by saying the robot will not fear the dark."
         },
         "temperature_0.7": {
           "output": "In the dark, the robot trembled in fear,\nFor it was in the shadows where it feared to roam,\nThe unknown, the unknown, its heart was pale, \nAnd the robot was afraid of the dark.",
-          "manual_score": null,
-          "failure_types": [],
-          "notes": ""
+          "manual_score": 2,
+          "failure_types": [
+            "instruction misunderstanding"
+          ],
+          "notes": "Has 4 lines about a robot afraid of the dark, but fails the AABB rhyme scheme (fear/roam/pale/dark)."
         },
         "top_p_0.9": {
           "output": "In the depths of the darkness, lies a robot afraid of the dark,\nIt's night, but its little eyes blink in fear, it cannot stand the sight,\nIt whirs and hums, but feels no thrill, in the endless blackness it can't see.",
-          "manual_score": null,
-          "failure_types": [],
-          "notes": ""
+          "manual_score": 1,
+          "failure_types": [
+            "instruction misunderstanding"
+          ],
+          "notes": "Only 3 lines instead of 4, and does not follow an AABB rhyme scheme (dark/sight/see)."
         }
       }
     },
@@ -90,21 +144,29 @@
       "outputs": {
         "greedy": {
           "output": "To determine the second shortest person, we need to find the shortest person among Anna, Ben, Clara, and David. Anna is 5' 4\" (1.63 m) tall, Ben is 6' 2\" (1.88 m) tall, Clara is 5' 7\" (1.7 m) tall, and David is 6' 1\" (1.85 m) tall. \n\nAnna is taller than Ben, so she is the second shortest person. Clara is taller than David, so she is the third shortest person.",
-          "manual_score": null,
-          "failure_types": [],
-          "notes": ""
+          "manual_score": 1,
+          "failure_types": [
+            "hallucination",
+            "instruction misunderstanding"
+          ],
+          "notes": "Invents heights that contradict the prompt, gives the wrong answer (Anna instead of Clara), and has contradictory reasoning."
         },
         "temperature_0.7": {
           "output": "To determine the second shortest person, we need to find the shortest among the three groups - Anna, Ben, and Clara. Anna is taller than Ben, so she must be the second shortest person. Ben is taller than Clara, so Clara must be the second shortest person. Finally, David is taller than Clara, so we can conclude that Clara is the second shortest person.",
-          "manual_score": null,
-          "failure_types": [],
-          "notes": ""
+          "manual_score": 2,
+          "failure_types": [
+            "instruction misunderstanding"
+          ],
+          "notes": "Ends up with the right person (Clara), but the reasoning is contradictory and wrong (claims Anna is second shortest, then says David is taller than Clara)."
         },
         "top_p_0.9": {
           "output": "To determine the second shortest person, we need to know how Anna, Ben, and David are related to Clara. Here's how it can be done:\n\n1. Ben is taller than Clara - Ben is taller than Clara is to Anna.\n2. Clara is taller than David - Clara is taller than David is to Clara.\n3. Anna is taller than Clara - Anna is taller than Clara is to Ben.\n4. Clara is shorter than David - Clara is shorter than David is to David.\n5. Ben is shorter than David - Ben is shorter than David is to David.\n\nBy adding up the differences between the lengths of the people, we can determine the shortest person as follows:\n1. Anna - Anna is taller than Clara, so Anna is taller than Clara is to Ben.\n2. Clara - Clara is shorter than David, so Clara is shorter than David is to Ben.\n3. Ben - Ben is taller than David, so Ben is taller than David is to David.\n4. David - David is taller than Ben, so David is taller than Ben is to Clara.\n5. Clara - Clara is shorter than David, so Clara is shorter than David is to Clara.\n\nTherefore, Clara is the shortest person.",
-          "manual_score": null,
-          "failure_types": [],
-          "notes": ""
+          "manual_score": 1,
+          "failure_types": [
+            "instruction misunderstanding",
+            "repetition"
+          ],
+          "notes": "Logic is incoherent and self-contradictory, repeats garbled statements, and concludes Clara is the shortest (the answer is Clara as second shortest, with David shortest)."
         }
       }
     },
@@ -117,21 +179,29 @@
       "outputs": {
         "greedy": {
           "output": "The train leaves at 14:35 and the trip takes 2 hours and 50 minutes. To find the time it arrives, you can use the formula: time = distance / speed. \n\nDistance is the total travel distance, which is 2 hours and 50 minutes. \n\nSpeed is the rate at which the train is traveling, which is 60 miles per hour. \n\nSubstituting these values into the formula, we get:\n\ntime = distance / speed\n\ntime = 2 hours and 50 minutes / 60 miles per hour\n\ntime = 44.16666666666667 hours\n\nTherefore, the train arrives at 14:19.",
-          "manual_score": null,
-          "failure_types": [],
-          "notes": ""
+          "manual_score": 1,
+          "failure_types": [
+            "hallucination",
+            "instruction misunderstanding"
+          ],
+          "notes": "Applies distance/speed physics to a simple time-addition question, invents a 60 mph speed, and gets 14:19 instead of 17:25."
         },
         "temperature_0.7": {
           "output": "The train leaves at 14:35 and arrives at 16:25.",
-          "manual_score": null,
-          "failure_types": [],
-          "notes": ""
+          "manual_score": 1,
+          "failure_types": [
+            "instruction misunderstanding"
+          ],
+          "notes": "Incorrect arrival time; 14:35 + 2h50m is 17:25, not 16:25."
         },
         "top_p_0.9": {
           "output": "You can solve this problem by using the formula for finding time elapsed, in minutes, since a given time and the arrival time.\n\nTime elapsed (in minutes) = (departure time - arrival time) / (60 minutes / hour)\nFor the given time, which is 14:35, and the arrival time, which is 16:25, the formula would be: \nTime elapsed (in minutes) = (14:35 - 16:25) / (60 minutes / hour)\nSolving for the time elapsed, the arrival time would be 11:00.\n\nHence, the train arrives at 11:00.",
-          "manual_score": null,
-          "failure_types": [],
-          "notes": ""
+          "manual_score": 1,
+          "failure_types": [
+            "hallucination",
+            "instruction misunderstanding"
+          ],
+          "notes": "Nonsensical time math and formula; arrives at 11:00 instead of 17:25."
         }
       }
     },
@@ -144,21 +214,28 @@
       "outputs": {
         "greedy": {
           "output": "Here is a Python function that does just that:\n\n```python\ndef first_letters_to_words(words):\n    \"\"\"Return a dictionary mapping each first letter to the words that start with it.\"\"\"\n    \n    # Create an empty dictionary to store the mapping\n    letter_to_words = {}\n    \n    # Iterate over the words in the input list\n    for word in words:\n        # Get the first letter of the word\n        first_letter = word[0]\n        \n        # Check if the first letter is already in the dictionary\n        if first_letter in letter_to_words:\n            # If it is, add the word to the existing list\n            letter_to_words[first_letter].append(word)\n        else:\n            # If it's not, create a new list with the word\n            letter_to_words[first_letter] = [word]\n            \n    return letter_to_words\n```\n\nThis function takes a list of words as input and returns a dictionary mapping each first letter to the words that start with it. It does this by iterating over the words in the input list, getting the first letter of each word, and checking if the first letter is already in the dictionary. If it is, it adds the word to the existing list. If it's not, it creates a new",
-          "manual_score": null,
-          "failure_types": [],
-          "notes": ""
+          "manual_score": 4,
+          "failure_types": [
+            "incomplete response"
+          ],
+          "notes": "The Python function itself is correct and handles multiple words per starting letter, though the trailing explanation cuts off mid-sentence."
         },
         "temperature_0.7": {
           "output": "Here's a Python function that does just that:\n\n```python\ndef first_letters(words):\n    first_letters = {}\n    for word in words:\n        first_letters[word[0]] = word\n    return(first_letters)\n```\n\nThis function takes a list of words as its input and returns a dictionary, where each key is the first letter of each word in the list, and the corresponding value is the word itself. For example, if the input list is `['apple', 'banana', 'orange']`, the function will return `{'a': 'apple', 'b': 'banana', 'o': 'orange'}`.",
-          "manual_score": null,
-          "failure_types": [],
-          "notes": ""
+          "manual_score": 2,
+          "failure_types": [
+            "instruction misunderstanding"
+          ],
+          "notes": "Maps each first letter to a single word string rather than a list of words starting with that letter."
         },
         "top_p_0.9": {
           "output": "Here's a Python function that does just that:\n\n```python\ndef first_letters(words):\n    first_letters = {}\n    for word in words:\n        first_letters[word[0]] = word\n    return first_letters\n```\n\nThis function takes a list of words as input and creates a dictionary mapping each first letter to the corresponding word. The function uses a for loop to iterate over the list of words and check if the first letter of each word matches the key in the first_letters dictionary. If so, the function assigns the word to the key with the appropriate value. Finally, the function returns the first_letters dictionary.",
-          "manual_score": null,
-          "failure_types": [],
-          "notes": ""
+          "manual_score": 2,
+          "failure_types": [
+            "instruction misunderstanding",
+            "hallucination"
+          ],
+          "notes": "Overwrites values with a single word instead of collecting lists of words per letter; explanation hallucinates a conditional check and list mapping that isn't in the code."
         }
       }
     },
@@ -171,21 +248,28 @@
       "outputs": {
         "greedy": {
           "output": "The bug in the given function is that it is not calculating the average of the numbers in the list. The function is supposed to calculate the average of the numbers in the list, but it is not doing so. The correct version of the function should be:\n\ndef average(numbers):\n    total = 0\n    for i in range(1, len(numbers)):\n        total += numbers[i]\n    return total / len(numbers)",
-          "manual_score": null,
-          "failure_types": [],
-          "notes": ""
+          "manual_score": 1,
+          "failure_types": [
+            "instruction misunderstanding",
+            "repetition"
+          ],
+          "notes": "Fails to identify the off-by-one/starting-index bug (starts at index 1 instead of 0) and outputs the exact same buggy code as the fix."
         },
         "temperature_0.7": {
           "output": "There's a bug in the given function `average` that causes it to return the wrong result. The issue is with the `for` loop. It should be fixed by making the `range` parameter start with 0 instead of 1. The corrected code would be as follows:\n\n```python\ndef average(numbers):\n    total = 0\n    for i in range(0, len(numbers)):\n        total += numbers[i]\n    return total / len(numbers)\n```\nThis would return the correct result for the input `[1,2,3,4]`.",
-          "manual_score": null,
+          "manual_score": 4,
           "failure_types": [],
-          "notes": ""
+          "notes": "Correctly identifies starting at index 1 instead of 0 and fixes it with range(0, len(numbers)), though it doesn't explicitly state that index 0 (the first element) is skipped."
         },
         "top_p_0.9": {
           "output": "There is a bug in the given function `average()` that causes it to return the wrong result. The issue is with the `for` loop. It loops over the range `[1, len(numbers)]` which means it will only loop over the numbers in the range `1` to `len(numbers)`. Since we are only taking the first `len(numbers) - 1` numbers, the resulting average will be `sum(numbers[:len(numbers)-1]) / len(numbers)`. Since `len(numbers)` is always `1`, this will always return `0`. Fixing the bug will fix the function `average` to return the correct result.",
-          "manual_score": null,
-          "failure_types": [],
-          "notes": ""
+          "manual_score": 1,
+          "failure_types": [
+            "hallucination",
+            "incomplete response",
+            "instruction misunderstanding"
+          ],
+          "notes": "Does not provide fixed code; falsely claims len(numbers) is always 1 and that it takes the first len(numbers)-1 numbers (it skips index 0 and includes index len(numbers)-1)."
         }
       }
     },
@@ -198,21 +282,29 @@
       "outputs": {
         "greedy": {
           "output": "The town of Eikvik has recently started lending more items to residents, including drills, sewing machines, camping tents, and board games. The library has also received an increased number of requests for these items, and has ordered more ladders and pressure washers to meet the demand.",
-          "manual_score": null,
-          "failure_types": [],
-          "notes": ""
+          "manual_score": 2,
+          "failure_types": [
+            "instruction misunderstanding",
+            "incomplete response"
+          ],
+          "notes": "Mentions Eikvik, but uses two sentences instead of one and completely omits the number of items borrowed (over 400)."
         },
         "temperature_0.7": {
           "output": "Residents can borrow ladders, pressure washers, tents, and board games from the library for up to two weeks with the same library card. The town has started lending more items as a result of a survey showing that people own tools they only use once or twice a year.",
-          "manual_score": null,
-          "failure_types": [],
-          "notes": ""
+          "manual_score": 4,
+          "failure_types": [
+            "instruction misunderstanding"
+          ],
+          "notes": "Didnt keep it to one sentence but its factually correct"
         },
         "top_p_0.9": {
           "output": "Residents can borrow ladders, pressure washers, tents and board games for up to two weeks using the same library card.",
-          "manual_score": null,
-          "failure_types": [],
-          "notes": ""
+          "manual_score": 2,
+          "failure_types": [
+            "instruction misunderstanding",
+            "incomplete response"
+          ],
+          "notes": "Uses one sentence, but leaves out both the town name (Eikvik) and the number of items borrowed (over 400)."
         }
       }
     },
@@ -225,21 +317,31 @@
       "outputs": {
         "greedy": {
           "output": "[{\"date\": \"2021-02-28\", \"event\": \"Website redesign must be ready by March 3.\"}, {\"date\": \"2021-03-03\", \"event\": \"First draft of the new design must be ready by March 3.\"}, {\"date\": \"2021-03-10\", \"event\": \"Presented to the client on March 10.\"}, {\"date\": \"2021-04-01\", \"event\": \"Final version goes live on April 1.\"}, {\"date\": \"2021-03-31\", \"event\": \"Let me know if any of these dates are a problem.\"}]\n\nNote: The date format is in the ISO 8601 standard, which is YYYY-MM-DD.",
-          "manual_score": null,
-          "failure_types": [],
-          "notes": ""
+          "manual_score": 2,
+          "failure_types": [
+            "hallucination",
+            "instruction misunderstanding"
+          ],
+          "notes": "Outputs valid JSON list with the right keys, but hallucinates years (2021) and two extra dates (2021-02-28 and 2021-03-31) that aren't in the email."
         },
         "temperature_0.7": {
           "output": "{\n    \"date\" : \"March 3\",\n    \"event\" : \"The first draft of the new design must be ready by March 3.\"\n}",
-          "manual_score": null,
-          "failure_types": [],
-          "notes": ""
+          "manual_score": 2,
+          "failure_types": [
+            "instruction misunderstanding",
+            "incomplete response"
+          ],
+          "notes": "Returns a single JSON object instead of a JSON list, and omits March 10 and April 1."
         },
         "top_p_0.9": {
           "output": "[\"date\": \"2023-02-01\", \"event\": \"Website redesign\"]",
-          "manual_score": null,
-          "failure_types": [],
-          "notes": ""
+          "manual_score": 1,
+          "failure_types": [
+            "instruction misunderstanding",
+            "incomplete response",
+            "hallucination"
+          ],
+          "notes": "Invalid JSON syntax (uses square brackets instead of curly braces for the object), hallucinates 2023-02-01, and misses March 3, March 10, and April 1."
         }
       }
     },
@@ -252,21 +354,33 @@
       "outputs": {
         "greedy": {
           "output": "Day 1: Review the material from the previous week and prepare for the exam. Focus on the concepts that you found most challenging and review them in detail. Make sure to understand the definitions, theorems, and examples.\n\nDay 2: Review the material from the previous day and prepare for the exam. Focus on the concepts that you found most challenging and review them in detail. Make sure to understand the definitions, theorems, and examples.\n\nDay 3: Review the material from the previous two days and prepare for the exam. Focus on the concepts that you found most challenging and review them in detail. Make sure to understand the definitions, theorems, and examples.\n\nRemember to take breaks and stay hydrated throughout the day.",
-          "manual_score": null,
-          "failure_types": [],
-          "notes": ""
+          "manual_score": 2,
+          "failure_types": [
+            "instruction misunderstanding",
+            "repetition"
+          ],
+          "notes": "Covers 3 days, but does not use bullet points, omits linear algebra topics, and copy-pastes nearly identical text across all three days."
         },
         "temperature_0.7": {
           "output": "1. Review notes from class lectures, tutorials, and previous exams.\n2. Familiarize yourself with the exam format and question structure.\n3. Review past exam questions and their solutions.\n4. Study the textbook and online materials.\n5. Take practice tests and quizzes.\n6. Prepare for the exam by reviewing the questions and answers, taking practice tests, and practicing the section of the textbook on which you have received the most help.\n7. Conduct mock exams and review your test-taking strategies.\n8. Take breaks, get enough sleep, and eat well to stay focused and refreshed during the exam.\n9. Review your test-taking strategies, and use them properly.\n10. Take the exam and evaluate your performance.",
-          "manual_score": null,
-          "failure_types": [],
-          "notes": ""
+          "manual_score": 1,
+          "failure_types": [
+            "instruction misunderstanding",
+            "repetition",
+            "off-topic"
+          ],
+          "notes": "Gives a 10-item numbered list instead of 3 bullet points per day, lacks linear algebra topics, and repeats review/test-taking items."
         },
         "top_p_0.9": {
           "output": "1. Review material from past exams, particularly topics from previous years, in order to refresh and familiarize yourself with concepts.\n\n2. Read and complete all past exam questions and problems on the material covered in the past exams.\n\n3. Spend at least 2 hours a day on practice questions, including past exam questions. These practice questions will help you familiarize yourself with the exam format, test-taking strategies, and how to answer them efficiently.\n\n4. Make sure to review your test-taking strategy and understand how to take the exam in a timely and efficient manner.\n\n5. Ensure that you're well rested and have plenty of water and snacks before the exam, and that you're up to date with your daily routine, including getting enough sleep.\n\n6. Stay organized and plan for breaks and rest.\n\n7. Take care of any administrative or technical issues, such as setting up your laptop and accessing the exam system, in advance of the exam date.\n\n8. Arrive at the test center early, preferably the morning of the exam, to ensure that you have enough time to complete the required materials, take your seat, and check in with the invigilator.\n\n9. Answer the first questions accurately and accurately without looking at the previous questions to save time.\n\n10. Take",
-          "manual_score": null,
-          "failure_types": [],
-          "notes": ""
+          "manual_score": 1,
+          "failure_types": [
+            "instruction misunderstanding",
+            "incomplete response",
+            "repetition",
+            "off-topic"
+          ],
+          "notes": "Outputs a 10-item numbered list (not 3 bullet points per day), isn't tailored to linear algebra, includes generic exam-day advice, repeats points, and cuts off mid-sentence at the end."
         }
       }
     },
@@ -279,21 +393,28 @@
       "outputs": {
         "greedy": {
           "output": "A chatbot is a computer program that can interact with humans through text-based conversations. It uses natural language processing and machine learning algorithms to understand and respond to human input. ChatGPT is a powerful AI language model that can answer questions in just a few sentences. It uses advanced language generation techniques to generate human-like responses to user queries. For example, if you ask ChatGPT a question, it will use its knowledge base and natural language processing capabilities to generate a response that is coherent and relevant to the question. In summary, a chatbot like ChatGPT can answer questions in just a few sentences because it uses advanced AI technology to understand and generate human-like responses.",
-          "manual_score": null,
-          "failure_types": [],
-          "notes": ""
+          "manual_score": 2,
+          "failure_types": [
+            "instruction misunderstanding",
+            "repetition"
+          ],
+          "notes": "Uses 6 sentences instead of at most 3, uses overly technical phrasing for a 10-year-old, and repeats the same points."
         },
         "temperature_0.7": {
           "output": "A chatbot uses artificial intelligence to interact with humans. A chatbot is like a virtual assistant that can help users with their daily tasks, such as answering questions, providing information, and offering suggestions. ChatGPT is one example of a popular chatbot that uses advanced natural language processing and machine learning algorithms. It can understand and respond to human language, including common errors, and it can provide a variety of responses based on the context of the question. In three sentences, ChatGPT would be able to explain that it is a type of AI that uses various techniques to simulate human-like behavior and communicate with humans.",
-          "manual_score": null,
-          "failure_types": [],
-          "notes": ""
+          "manual_score": 2,
+          "failure_types": [
+            "instruction misunderstanding"
+          ],
+          "notes": "Uses 5 sentences instead of at most 3 and relies on technical terms rather than a simple explanation for a 10-year-old."
         },
         "top_p_0.9": {
           "output": "A chatbot is a computer program designed to simulate human conversation through text messages. It can answer questions and provide responses in a natural and coherent way. ChatGPT, a large language model developed by OpenAI, uses natural language processing techniques to understand and interpret human input, and then generates human-like responses. In the past few years, ChatGPT has been able to generate text that is coherent and human-like, without the use of any explicit rules or patterns. This means that it is able to learn and adapt from human interaction, and can respond in a way that makes sense to the person asking the question.",
-          "manual_score": null,
-          "failure_types": [],
-          "notes": ""
+          "manual_score": 2,
+          "failure_types": [
+            "instruction misunderstanding"
+          ],
+          "notes": "Uses 5 sentences instead of at most 3, uses jargon too complex for a 10-year-old, and inaccurately suggests it learns/adapts from live human interaction without rules/patterns."
         }
       }
     }
