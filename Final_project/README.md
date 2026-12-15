@@ -42,8 +42,8 @@ python inference.py --instruction "..." --base   # base model without the adapte
 ## Files
 
 - `config.py` - hyperparameters, paths and the prompt template
-- `data.py` - loading, 10k/2k/2k split, tokenization (loss only on the response)
-- `train.py` - training loop with LoRA, validation every 100 steps, loss curves
+- `train.py` - data loading, 10k/2k/2k split, tokenization (loss only on the response), training loop
+  with LoRA, validation every 100 steps, loss curves. `python train.py --check-data` checks the split and token lengths
 - `evaluate.py` - test set evaluation (2.2) and rank perplexities
 - `inference.py` - model loading, generation, sampling comparison (2.3)
 - `ood_prompts.json` - the 10 new prompts for 2.3 (not from Alpaca)

@@ -18,9 +18,8 @@ from torch.utils.data import DataLoader
 from transformers import set_seed
 
 import config
-from data import collate_fn, load_splits, load_tokenizer, tokenize_dataset, tokenize_example
 from inference import device, generate, load_model
-from train import validation_loss
+from train import collate_fn, load_splits, load_tokenizer, tokenize_dataset, tokenize_example, validation_loss
 
 eval_path = config.generations_dir / "test_set_evaluation.json"
 scoring_dir = config.generations_dir / "blind_scoring"

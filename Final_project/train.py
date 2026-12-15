@@ -3,6 +3,7 @@
 #   python train.py                 train with config.lora_rank
 #   python train.py --rank 8        train with another rank
 #   python train.py --all-ranks     train once for every rank in config.ranks_to_try
+#   python train.py --check-data    sanity check of the split and token lengths, no training
 import argparse
 import json
 import math
@@ -13,15 +14,110 @@ from functools import partial
 import matplotlib.pyplot as plt
 import numpy as np
 import torch
+from datasets import load_dataset
 from peft import LoraConfig, get_peft_model, get_peft_model_state_dict
 from torch.utils.data import DataLoader
 from tqdm import tqdm
-from transformers import AutoModelForCausalLM, get_scheduler, set_seed
+from transformers import AutoModelForCausalLM, AutoTokenizer, get_scheduler, set_seed
 
 import config
-from data import collate_fn, load_splits, load_tokenizer, tokenize_dataset
 
 device = "cuda"
+
+
+# Data loading, splitting and preprocessing, also used by evaluate.py and inference.py
+def load_alpaca():
+    try:
+        return load_dataset(config.dataset_id, split="train")
+    except Exception as e:
+        # fallback to the json file from canvas, put it in data/
+        print(f"Could not load from HuggingFace ({e}), using local json")
+        return load_dataset("json", data_files=str(config.data_dir / "alpaca_data_cleaned.json"), split="train")
+
+
+def load_splits():
+    # shuffle once with the fixed seed and cut out 10k / 2k / 2k,
+    # so every script gets exactly the same split
+    data = load_alpaca().shuffle(seed=config.seed)
+
+    train = data.select(range(0, config.n_train))
+    val = data.select(range(config.n_train, config.n_train + config.n_val))
+    test = data.select(range(config.n_train + config.n_val, config.n_train + config.n_val + config.n_test))
+    return train, val, test
+
+
+def build_prompt(instruction, input_text=""):
+    if input_text.strip():
+        return config.prompt_with_input.format(instruction=instruction, input=input_text)
+    return config.prompt_no_input.format(instruction=instruction)
+
+
+def load_tokenizer():
+    tokenizer = AutoTokenizer.from_pretrained(config.model_id)
+    # llama has no pad token, eos works fine since padded positions are masked anyway
+    tokenizer.pad_token = tokenizer.eos_token
+    return tokenizer
+
+
+def tokenize_example(example, tokenizer):
+    prompt = build_prompt(example["instruction"], example["input"])
+
+    # prompt and response are tokenized separately so the prompt tokens are
+    # exactly the same as what the model sees at inference time
+    prompt_ids = tokenizer(prompt)["input_ids"]  # adds <|begin_of_text|>
+    response_ids = tokenizer(example["output"], add_special_tokens=False)["input_ids"]
+    response_ids = response_ids + [tokenizer.eos_token_id]  # so the model learns when to stop
+
+    input_ids = (prompt_ids + response_ids)[: config.max_length]
+    # loss only on the response, prompt positions get -100 and are ignored
+    labels = ([-100] * len(prompt_ids) + response_ids)[: config.max_length]
+
+    return {"input_ids": input_ids, "labels": labels}
+
+
+def tokenize_dataset(dataset, tokenizer):
+    tokenized = dataset.map(
+        tokenize_example,
+        fn_kwargs={"tokenizer": tokenizer},
+        remove_columns=dataset.column_names,
+    )
+    # drop examples where truncation cut away the whole response (nothing to learn from)
+    return tokenized.filter(lambda ex: any(label != -100 for label in ex["labels"]))
+
+
+def collate_fn(batch, pad_token_id):
+    # pad on the right to the longest sequence in the batch
+    longest = max(len(ex["input_ids"]) for ex in batch)
+
+    input_ids, labels, attention_mask = [], [], []
+    for ex in batch:
+        n_pad = longest - len(ex["input_ids"])
+        input_ids.append(ex["input_ids"] + [pad_token_id] * n_pad)
+        labels.append(ex["labels"] + [-100] * n_pad)
+        attention_mask.append([1] * len(ex["input_ids"]) + [0] * n_pad)
+
+    return {
+        "input_ids": torch.tensor(input_ids),
+        "labels": torch.tensor(labels),
+        "attention_mask": torch.tensor(attention_mask),
+    }
+
+
+def check_data():
+    # quick sanity check: python train.py --check-data
+    train, val, test = load_splits()
+    print(f"train {len(train)}, val {len(val)}, test {len(test)}")
+
+    tokenizer = load_tokenizer()
+    print(build_prompt(train[0]["instruction"], train[0]["input"]) + train[0]["output"])
+
+    tokenized = tokenize_dataset(train, tokenizer)
+    lengths = sorted(len(ex["input_ids"]) for ex in tokenized)
+    print(f"kept {len(tokenized)} of {len(train)} train examples")
+    print(f"token lengths: median {lengths[len(lengths) // 2]}, 99th pct {lengths[int(len(lengths) * 0.99)]}, max {lengths[-1]}")
+
+    batch = collate_fn([tokenized[0], tokenized[1]], tokenizer.pad_token_id)
+    print({k: v.shape for k, v in batch.items()})
 
 
 @torch.no_grad()
@@ -246,11 +342,15 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="LoRA fine-tuning of Llama-3.2-1B on Alpaca")
     parser.add_argument("--rank", type=int, default=config.lora_rank)
     parser.add_argument("--all-ranks", action="store_true", help="train once for every rank in config.ranks_to_try")
+    parser.add_argument("--check-data", action="store_true", help="sanity check the split and token lengths, no training")
     args = parser.parse_args()
 
-    # repeat for the different ranks
-    ranks = config.ranks_to_try if args.all_ranks else [args.rank]
-    for rank in ranks:
-        train(rank)
+    if args.check_data:
+        check_data()
+    else:
+        # repeat for the different ranks
+        ranks = config.ranks_to_try if args.all_ranks else [args.rank]
+        for rank in ranks:
+            train(rank)
 
-    plot_loss_curves()
+        plot_loss_curves()

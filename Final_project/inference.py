@@ -13,7 +13,7 @@ from peft import LoraConfig, get_peft_model, set_peft_model_state_dict
 from transformers import AutoModelForCausalLM, set_seed
 
 import config
-from data import build_prompt, load_tokenizer
+from train import build_prompt, load_tokenizer
 
 device = "cuda"
 prompts_path = config.project_dir / "ood_prompts.json"
