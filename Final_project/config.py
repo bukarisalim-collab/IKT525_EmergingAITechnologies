@@ -7,7 +7,7 @@ seed = 42
 # model: meta-llama/Llama-3.2-1B, fp16, max seq length
 model_id = "meta-llama/Llama-3.2-1B"
 max_length = 768  # longest train example is 582 tokens, only 1 val example is longer
-# the V100 has no bf16 support, so we train with fp16 mixed precision instead
+# the V100 has no bf16 support, so we train with fp16 instead
 use_fp16 = True
 
 # data: yahma/alpaca-cleaned, 10k train / 2k val / 2k test
