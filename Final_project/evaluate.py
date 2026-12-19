@@ -4,6 +4,7 @@
 #   python evaluate.py --rank-ppl     test perplexity for the base model and every rank (rank analysis)
 #   python evaluate.py                10 samples: generate, perplexity, F1, blind scoring sheet
 #   python evaluate.py --add-scores   read the manual scores back in and compute mean + std
+#   python evaluate.py --gen-ppl      perplexity of each model's own saved output (no new generation)
 import argparse
 import json
 import random
@@ -80,6 +81,64 @@ def example_perplexity(model, tokenizer, example):
     with torch.autocast("cuda", dtype=torch.float16, enabled=config.use_fp16):
         loss = model(input_ids=input_ids, labels=labels).loss
     return float(torch.exp(loss))
+
+
+# perplexity of the model's own saved output (cut at ###) given the same prompt, prompt masked as above.
+# eos is only kept when the model stopped by itself: not cut at ### and shorter than max_new_tokens
+@torch.no_grad()
+def generated_perplexity(model, tokenizer, example, model_output):
+    generated = {"instruction": example["instruction"], "input": example["input"], "output": model_output["output"]}
+    tokens = tokenize_example(generated, tokenizer)  # this always adds eos at the end
+
+    raw_length = len(tokenizer(model_output["raw_output"], add_special_tokens=False)["input_ids"])
+    stopped = model_output["output"] == model_output["raw_output"] and raw_length < config.max_new_tokens
+    if not stopped:
+        tokens = {k: v[:-1] for k, v in tokens.items()}
+
+    input_ids = torch.tensor([tokens["input_ids"]], device=device)
+    labels = torch.tensor([tokens["labels"]], device=device)
+    with torch.autocast("cuda", dtype=torch.float16, enabled=config.use_fp16):
+        loss = model(input_ids=input_ids, labels=labels).loss
+    return float(torch.exp(loss))
+
+
+def insert_after(d, after, key, value):
+    # keeps the json readable: the new field goes next to the one it belongs with
+    new = {}
+    for k, v in d.items():
+        if k == key:
+            continue
+        new[k] = v
+        if k == after:
+            new[key] = value
+    return new
+
+
+def generated_perplexities():
+    # uses the saved 2.2 outputs, nothing is generated again
+    with open(eval_path) as f:
+        results = json.load(f)
+    tokenizer = load_tokenizer()
+
+    for name, adapter_path in (("base_model", None), ("fine_tuned_model", config.best_model_path)):
+        model = load_model(adapter_path)
+        for example in results["examples"]:
+            ppl = generated_perplexity(model, tokenizer, example, example[name])
+            example[name] = insert_after(example[name], "perplexity", "generated_perplexity", ppl)
+            print(f"  {example['example_id']} {name}: generated perplexity {ppl:.3f}")
+        del model
+        torch.cuda.empty_cache()
+
+    results["metrics"] = insert_after(
+        results["metrics"],
+        "perplexity",
+        "generated_perplexity",
+        "exp of the mean negative log-likelihood of the model's own output (cut at '###') given the prompt, prompt tokens "
+        "excluded; end-of-sequence token included only if the model stopped by itself",
+    )
+    results["summary"] = summarize(results["examples"])
+    save_json(results, eval_path)
+    print(json.dumps(results["summary"], indent=2))
 
 
 # test metrics on a couple of samples first
@@ -351,6 +410,8 @@ def summarize(examples):
             "f1": mean_std([ex[name]["f1"] for ex in examples]),
             "f1_raw": mean_std([ex[name]["f1_raw"] for ex in examples]),
         }
+        if all("generated_perplexity" in ex[name] for ex in examples):
+            summary[name]["generated_perplexity"] = mean_std([ex[name]["generated_perplexity"] for ex in examples])
         scores = [ex[name]["manual_score"] for ex in examples]
         if all(s is not None for s in scores):
             summary[name]["manual_score"] = mean_std(scores)
@@ -368,10 +429,13 @@ if __name__ == "__main__":
     parser.add_argument("--rank-ppl", action="store_true", help="test perplexity for the base model and every rank")
     parser.add_argument("--add-scores", action="store_true", help="merge the blind manual scores into the results")
     parser.add_argument("--check-metrics", action="store_true", help="sanity check F1 and perplexity on a few cases")
+    parser.add_argument("--gen-ppl", action="store_true", help="perplexity of each model's own saved 2.2 output")
     args = parser.parse_args()
 
     if args.check_metrics:
         check_metrics()
+    elif args.gen_ppl:
+        generated_perplexities()
     elif args.rank_ppl:
         rank_perplexities()
     elif args.add_scores:
