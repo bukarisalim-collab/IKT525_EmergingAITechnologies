@@ -32,11 +32,12 @@ failure_types = ["instruction misunderstanding", "incomplete response", "halluci
 
 # the three strategies for 2.3, greedy is also used for the 2.2 evaluation.
 # llama's own generation_config has do_sample=True, temperature=0.6, top_p=0.9,
-# so every setting is given explicitly here to override it
+# so every setting is given explicitly here to override it.
+# top_k is switched off (0) for the sampled strategies, otherwise the default top_k=50 is applied as well
 sampling_strategies = {
     "greedy": {"do_sample": False, "temperature": None, "top_p": None},
-    "temperature_0.7": {"do_sample": True, "temperature": config.temperature, "top_p": 1.0},
-    "top_p_0.9": {"do_sample": True, "temperature": 1.0, "top_p": config.top_p},
+    "temperature_0.7": {"do_sample": True, "temperature": config.temperature, "top_p": 1.0, "top_k": 0},
+    "top_p_0.9": {"do_sample": True, "temperature": 1.0, "top_p": config.top_p, "top_k": 0},
 }
 
 
