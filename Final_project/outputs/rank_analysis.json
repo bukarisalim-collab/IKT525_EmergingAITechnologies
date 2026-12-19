@@ -1,0 +1,85 @@
+{
+  "chosen_rank": 4,
+  "note": "ranks 4, 8, 16, 32 were planned up front; rank 2 was added afterwards because the lowest rank (4) came out best",
+  "base_model": {
+    "val_loss": 1.354484938767016,
+    "test_perplexity": 3.9514666296458283
+  },
+  "runs": [
+    {
+      "rank": 2,
+      "lora_alpha": 4,
+      "seed": 42,
+      "trainable_params": 1409024,
+      "total_params": 1237223424,
+      "trainable_percent": 0.11388597828551943,
+      "best_val_loss": 1.2272478071500148,
+      "best_step": 1200,
+      "total_steps": 1875,
+      "training_time_min": 41.415885208748904,
+      "peak_gpu_memory_gb": 23.61994504928589,
+      "final_val_loss": 1.2319132273919273,
+      "test_perplexity": 3.4670129171563087
+    },
+    {
+      "rank": 4,
+      "lora_alpha": 8,
+      "seed": 42,
+      "trainable_params": 2818048,
+      "total_params": 1238632448,
+      "trainable_percent": 0.2275128513345712,
+      "best_val_loss": 1.2265801909829113,
+      "best_step": 1200,
+      "total_steps": 1875,
+      "training_time_min": 41.308549672939506,
+      "peak_gpu_memory_gb": 23.64546537399292,
+      "final_val_loss": 1.2355928832806797,
+      "test_perplexity": 3.4644215097942364
+    },
+    {
+      "rank": 8,
+      "lora_alpha": 16,
+      "seed": 42,
+      "trainable_params": 5636096,
+      "total_params": 1241450496,
+      "trainable_percent": 0.4539928106807088,
+      "best_val_loss": 1.2275269929318342,
+      "best_step": 600,
+      "total_steps": 1875,
+      "training_time_min": 41.107337522910285,
+      "peak_gpu_memory_gb": 23.6965594291687,
+      "final_val_loss": 1.249224658145498,
+      "test_perplexity": 3.469228366862832
+    },
+    {
+      "rank": 16,
+      "lora_alpha": 32,
+      "seed": 42,
+      "trainable_params": 11272192,
+      "total_params": 1247086592,
+      "trainable_percent": 0.9038820617838861,
+      "best_val_loss": 1.229621598611723,
+      "best_step": 600,
+      "total_steps": 1875,
+      "training_time_min": 41.16631472085913,
+      "peak_gpu_memory_gb": 23.798694133758545,
+      "final_val_loss": 1.279018063082535,
+      "test_perplexity": 3.4757170880480994
+    },
+    {
+      "rank": 32,
+      "lora_alpha": 64,
+      "seed": 42,
+      "trainable_params": 22544384,
+      "total_params": 1258358784,
+      "trainable_percent": 1.791570439738751,
+      "best_val_loss": 1.2363665832234478,
+      "best_step": 600,
+      "total_steps": 1875,
+      "training_time_min": 41.21506433431059,
+      "peak_gpu_memory_gb": 24.00301694869995,
+      "final_val_loss": 1.3399183924092963,
+      "test_perplexity": 3.5006814147025924
+    }
+  ]
+}

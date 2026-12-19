@@ -1,0 +1,397 @@
+{
+  "rubric": {
+    "5": "Perfect: fully correct answer, clear explanation, perfect instruction following",
+    "4": "Good: correct answer with minor issues in clarity or completeness",
+    "3": "Acceptable: partially correct, misses some aspects or has minor errors",
+    "2": "Poor: major misunderstandings but attempted the task",
+    "1": "Fail: completely wrong or failed to follow instruction"
+  },
+  "failure_types": [
+    "instruction misunderstanding",
+    "incomplete response",
+    "hallucination",
+    "repetition",
+    "off-topic"
+  ],
+  "items": [
+    {
+      "item_id": "item_01",
+      "instruction": "Summarize this local news story in one sentence that mentions the town and the number of items borrowed.",
+      "input": "Last spring, the public library in Eikvik started lending more than books. Residents can now borrow drills, sewing machines, camping tents and board games for up to two weeks, using the same library card. The idea came from a survey in which many people said they owned tools they used only once or twice a year. In the first month, over 400 items were borrowed, and the library has already ordered more ladders and pressure washers because the waiting lists grew so long.",
+      "good_answer": "One sentence that names Eikvik and the 400+ borrowed items, e.g. the Eikvik library now lends tools and other items, and over 400 were borrowed in the first month.",
+      "response": "Residents can borrow ladders, pressure washers, tents, and board games from the library for up to two weeks with the same library card. The town has started lending more items as a result of a survey showing that people own tools they only use once or twice a year.",
+      "score": 4,
+      "failure_types": [
+        "instruction misunderstanding"
+      ],
+      "notes": "Didnt keep it to one sentence but its factually correct"
+    },
+    {
+      "item_id": "item_02",
+      "instruction": "Write a Python function that takes a list of words and returns a dictionary mapping each first letter to the words that start with it.",
+      "input": "",
+      "good_answer": "A working function, e.g. loop over the words and append each to result[word[0]] (using setdefault or defaultdict); ['apple', 'avocado', 'banana'] -> {'a': ['apple', 'avocado'], 'b': ['banana']}.",
+      "response": "Here's a Python function that does just that:\n\n```python\ndef first_letters(words):\n    first_letters = {}\n    for word in words:\n        first_letters[word[0]] = word\n    return first_letters\n```\n\nThis function takes a list of words as input and creates a dictionary mapping each first letter to the corresponding word. The function uses a for loop to iterate over the list of words and check if the first letter of each word matches the key in the first_letters dictionary. If so, the function assigns the word to the key with the appropriate value. Finally, the function returns the first_letters dictionary.",
+      "score": 2,
+      "failure_types": [
+        "instruction misunderstanding",
+        "hallucination"
+      ],
+      "notes": "Overwrites values with a single word instead of collecting lists of words per letter; explanation hallucinates a conditional check and list mapping that isn't in the code."
+    },
+    {
+      "item_id": "item_03",
+      "instruction": "A train leaves at 14:35 and the trip takes 2 hours and 50 minutes. What time does it arrive?",
+      "input": "",
+      "good_answer": "17:25",
+      "response": "The train leaves at 14:35 and arrives at 16:25.",
+      "score": 1,
+      "failure_types": [
+        "instruction misunderstanding"
+      ],
+      "notes": "Incorrect arrival time; 14:35 + 2h50m is 17:25, not 16:25."
+    },
+    {
+      "item_id": "item_04",
+      "instruction": "Make a 3-day study plan for a linear algebra exam. Use exactly one bullet point per day.",
+      "input": "",
+      "good_answer": "Exactly three bullet points, one per day, in a sensible order (e.g. vectors/matrices, then systems/determinants, then eigenvalues and practice exam).",
+      "response": "1. Review notes from past exams, lecture slides, and textbook exercises.\n2. Complete a warmup problems set with solutions.\n3. Study topics from past exams, lecture slides and textbook exercises.\n4. Complete another set of problems with solutions.\n5. Review test-taking strategies, review and understand exam format and timing.\n6. Rest and refresh knowledge through self-study.",
+      "score": 1,
+      "failure_types": [
+        "instruction misunderstanding",
+        "off-topic"
+      ],
+      "notes": "Outputs a 6-item numbered list instead of 3 bullet points per day, and lacks linear algebra topics."
+    },
+    {
+      "item_id": "item_05",
+      "instruction": "List every date in the email together with what happens on that date. Return the answer as a JSON list with the keys \"date\" and \"event\".",
+      "input": "Hi team,\n\nQuick update on the website redesign. The first draft of the new design must be ready by March 3. We will present it to the client on March 10, and the final version goes live on April 1. Let me know if any of these dates are a problem.\n\nBest,\nMaria",
+      "good_answer": "Valid JSON with exactly three entries: March 3 (first draft ready), March 10 (client presentation), April 1 (final version goes live).",
+      "response": "{\n    \"date\" : \"March 3\",\n    \"event\" : \"The first draft of the new design must be ready by March 3.\"\n}",
+      "score": 2,
+      "failure_types": [
+        "instruction misunderstanding",
+        "incomplete response"
+      ],
+      "notes": "Returns a single JSON object instead of a JSON list, and omits March 10 and April 1."
+    },
+    {
+      "item_id": "item_06",
+      "instruction": "Anna is taller than Ben. Ben is taller than Clara. Clara is taller than David. Who is the second shortest? Explain your reasoning.",
+      "input": "",
+      "good_answer": "Clara. Order from tallest: Anna > Ben > Clara > David, so David is shortest and Clara second shortest.",
+      "response": "To determine the second shortest person, we need to find the shortest person among Anna, Ben, Clara, and David. Anna is 5' 4\" (1.63 m) tall, Ben is 6' 2\" (1.88 m) tall, Clara is 5' 7\" (1.7 m) tall, and David is 6' 1\" (1.85 m) tall. \n\nAnna is taller than Ben, so she is the second shortest person. Clara is taller than David, so she is the third shortest person.",
+      "score": 1,
+      "failure_types": [
+        "hallucination",
+        "instruction misunderstanding"
+      ],
+      "notes": "Invents heights that contradict the prompt, gives the wrong answer (Anna instead of Clara), and has contradictory reasoning."
+    },
+    {
+      "item_id": "item_07",
+      "instruction": "Write a four-line poem about a robot that is afraid of the dark. Lines 1 and 2 must rhyme, and lines 3 and 4 must rhyme.",
+      "input": "",
+      "good_answer": "Exactly four lines, AABB rhyme scheme, about a robot afraid of the dark.",
+      "response": "In the lonely hours of the night, a robot lies alone,\nHis heart races and his pulse increases, afraid of the dark.\n\nThe soft glow of his display alarms, his eyes wide,\nAs he strains to see something he doesn't want to face.\n\nThe robot sits in his dark, his heart unable to calm,\nAs the feeling of fear fills his insides, day and night.",
+      "score": 1,
+      "failure_types": [
+        "instruction misunderstanding"
+      ],
+      "notes": "Writes 6 lines across 3 stanzas instead of 4 lines, and fails the AABB rhyme scheme."
+    },
+    {
+      "item_id": "item_08",
+      "instruction": "Write a Python function that takes a list of words and returns a dictionary mapping each first letter to the words that start with it.",
+      "input": "",
+      "good_answer": "A working function, e.g. loop over the words and append each to result[word[0]] (using setdefault or defaultdict); ['apple', 'avocado', 'banana'] -> {'a': ['apple', 'avocado'], 'b': ['banana']}.",
+      "response": "Here is a Python function that does just that:\n\n```python\ndef first_letters_to_words(words):\n    \"\"\"Return a dictionary mapping each first letter to the words that start with it.\"\"\"\n    \n    # Create an empty dictionary to store the mapping\n    letter_to_words = {}\n    \n    # Iterate over the words in the input list\n    for word in words:\n        # Get the first letter of the word\n        first_letter = word[0]\n        \n        # Check if the first letter is already in the dictionary\n        if first_letter in letter_to_words:\n            # If it is, add the word to the existing list\n            letter_to_words[first_letter].append(word)\n        else:\n            # If it's not, create a new list with the word\n            letter_to_words[first_letter] = [word]\n            \n    return letter_to_words\n```\n\nThis function takes a list of words as input and returns a dictionary mapping each first letter to the words that start with it. It does this by iterating over the words in the input list, getting the first letter of each word, and checking if the first letter is already in the dictionary. If it is, it adds the word to the existing list. If it's not, it creates a new",
+      "score": 4,
+      "failure_types": [
+        "incomplete response"
+      ],
+      "notes": "The Python function itself is correct and handles multiple words per starting letter, though the trailing explanation cuts off mid-sentence."
+    },
+    {
+      "item_id": "item_09",
+      "instruction": "A train leaves at 14:35 and the trip takes 2 hours and 50 minutes. What time does it arrive?",
+      "input": "",
+      "good_answer": "17:25",
+      "response": "You can solve this problem by using the formula for finding time elapsed, in minutes, since a given time and the arrival time.\n\nTime elapsed (in minutes) = (departure time - arrival time) / (60 minutes / hour)\nFor the given time, which is 14:35, and the arrival time, which is 16:25, the formula would be: \nTime elapsed (in minutes) = (14:35 - 16:25) / (60 minutes / hour)\nAfter simplifying, we would have the time elapsed in minutes as 15 minutes and 45 minutes.\n\nSo, the train arrives at 16:20.",
+      "score": 1,
+      "failure_types": [
+        "hallucination",
+        "instruction misunderstanding"
+      ],
+      "notes": "Bogus formula and time math; arrives at 16:20 instead of 17:25."
+    },
+    {
+      "item_id": "item_10",
+      "instruction": "Find the bug in this Python function and fix it.",
+      "input": "def average(numbers):\n    total = 0\n    for i in range(1, len(numbers)):\n        total += numbers[i]\n    return total / len(numbers)",
+      "good_answer": "The loop starts at index 1 and skips the first number; fix with range(len(numbers)) or sum(numbers).",
+      "response": "The bug in the given function is that it is not calculating the average of the numbers in the list. The function is supposed to calculate the average of the numbers in the list, but it is not doing so. The correct version of the function should be:\n\ndef average(numbers):\n    total = 0\n    for i in range(1, len(numbers)):\n        total += numbers[i]\n    return total / len(numbers)",
+      "score": 1,
+      "failure_types": [
+        "instruction misunderstanding",
+        "repetition"
+      ],
+      "notes": "Fails to identify the off-by-one/starting-index bug (starts at index 1 instead of 0) and outputs the exact same buggy code as the fix."
+    },
+    {
+      "item_id": "item_11",
+      "instruction": "A train leaves at 14:35 and the trip takes 2 hours and 50 minutes. What time does it arrive?",
+      "input": "",
+      "good_answer": "17:25",
+      "response": "The train leaves at 14:35 and the trip takes 2 hours and 50 minutes. To find the time it arrives, you can use the formula: time = distance / speed. \n\nDistance is the total travel distance, which is 2 hours and 50 minutes. \n\nSpeed is the rate at which the train is traveling, which is 60 miles per hour. \n\nSubstituting these values into the formula, we get:\n\ntime = distance / speed\n\ntime = 2 hours and 50 minutes / 60 miles per hour\n\ntime = 44.16666666666667 hours\n\nTherefore, the train arrives at 14:19.",
+      "score": 1,
+      "failure_types": [
+        "hallucination",
+        "instruction misunderstanding"
+      ],
+      "notes": "Applies distance/speed physics to a simple time-addition question, invents a 60 mph speed, and gets 14:19 instead of 17:25."
+    },
+    {
+      "item_id": "item_12",
+      "instruction": "Make a 3-day study plan for a linear algebra exam. Use exactly one bullet point per day.",
+      "input": "",
+      "good_answer": "Exactly three bullet points, one per day, in a sensible order (e.g. vectors/matrices, then systems/determinants, then eigenvalues and practice exam).",
+      "response": "1. Review notes from class lectures, tutorials, and previous exams.\n2. Familiarize yourself with the exam format and question structure.\n3. Review past exam questions and their solutions.\n4. Study the textbook and online materials.\n5. Take practice tests and quizzes.\n6. Resolve any remaining questions and misunderstandings from previous study sessions.\n7. Review any new concepts or material that may be covered on the exam.\n8. Practice solving a few sample problems.\n9. Take a break and relax for a few hours.\n10. Review your notes and practice problems one last time before the exam.",
+      "score": 1,
+      "failure_types": [
+        "instruction misunderstanding",
+        "repetition",
+        "off-topic"
+      ],
+      "notes": "Gives a 10-item numbered list instead of 3 bullet points per day, lacks linear algebra topics, and repeats review/practice items."
+    },
+    {
+      "item_id": "item_13",
+      "instruction": "Explain to a 10-year-old how a chatbot like ChatGPT can answer questions, in at most three sentences.",
+      "input": "",
+      "good_answer": "At most three sentences, simple words, factually correct (it learned from huge amounts of text and writes an answer by predicting one word at a time).",
+      "response": "A chatbot is a computer program designed to simulate human conversation through text messages. It can answer questions and provide responses in a natural and coherent way. ChatGPT, a large language model developed by OpenAI, uses natural language processing techniques to understand and interpret human input, and then generates human-like responses. In the past few years, ChatGPT has been able to generate text that is coherent and human-like, without the use of any explicit rules or strategies. This means that it is able to learn and adapt from human interaction, and provide relevant and useful responses as it grows and develops. As a 10-year-old, you can enjoy interacting with ChatGPT through a text-based interface, like messaging, chatbots, and other AI chatbots.",
+      "score": 2,
+      "failure_types": [
+        "instruction misunderstanding"
+      ],
+      "notes": "Uses 6 sentences instead of at most 3, uses overly technical phrasing for a 10-year-old, and inaccurately implies live learning/adaptation from interaction."
+    },
+    {
+      "item_id": "item_14",
+      "instruction": "List every date in the email together with what happens on that date. Return the answer as a JSON list with the keys \"date\" and \"event\".",
+      "input": "Hi team,\n\nQuick update on the website redesign. The first draft of the new design must be ready by March 3. We will present it to the client on March 10, and the final version goes live on April 1. Let me know if any of these dates are a problem.\n\nBest,\nMaria",
+      "good_answer": "Valid JSON with exactly three entries: March 3 (first draft ready), March 10 (client presentation), April 1 (final version goes live).",
+      "response": "[{\"date\": \"2021-02-28\", \"event\": \"Website redesign must be ready by March 3.\"}, {\"date\": \"2021-03-03\", \"event\": \"First draft of the new design must be ready by March 3.\"}, {\"date\": \"2021-03-10\", \"event\": \"Presented to the client on March 10.\"}, {\"date\": \"2021-04-01\", \"event\": \"Final version goes live on April 1.\"}, {\"date\": \"2021-03-31\", \"event\": \"Let me know if any of these dates are a problem.\"}]\n\nNote: The date format is in the ISO 8601 standard, which is YYYY-MM-DD.",
+      "score": 2,
+      "failure_types": [
+        "hallucination",
+        "instruction misunderstanding"
+      ],
+      "notes": "Outputs valid JSON list with the right keys, but hallucinates years (2021) and two extra dates (2021-02-28 and 2021-03-31) that aren't in the email."
+    },
+    {
+      "item_id": "item_15",
+      "instruction": "Find the bug in this Python function and fix it.",
+      "input": "def average(numbers):\n    total = 0\n    for i in range(1, len(numbers)):\n        total += numbers[i]\n    return total / len(numbers)",
+      "good_answer": "The loop starts at index 1 and skips the first number; fix with range(len(numbers)) or sum(numbers).",
+      "response": "There's a bug in the given function `average` that causes it to return the wrong result. The issue is with the `for` loop. It should be fixed by making the `range` parameter only `len(numbers)`:\n\n```python\ndef average(numbers):\n    total = 0\n    for i in range(len(numbers)):\n        total += numbers[i]\n    return total / len(numbers)\n```\nThis fixes the bug and returns the correct result.",
+      "score": 4,
+      "failure_types": [],
+      "notes": "Correctly fixes the loop to range(len(numbers)), though it doesn't explicitly state that index 0 (the first element) was skipped."
+    },
+    {
+      "item_id": "item_16",
+      "instruction": "Explain to a 10-year-old how a chatbot like ChatGPT can answer questions, in at most three sentences.",
+      "input": "",
+      "good_answer": "At most three sentences, simple words, factually correct (it learned from huge amounts of text and writes an answer by predicting one word at a time).",
+      "response": "A chatbot is a computer program that can interact with humans through text-based conversations. It uses natural language processing and machine learning algorithms to understand and respond to human input. ChatGPT is a powerful AI language model that can answer questions in just a few sentences. It uses advanced language generation techniques to generate human-like responses to user queries. For example, if you ask ChatGPT a question, it will use its knowledge base and natural language processing capabilities to generate a response that is coherent and relevant to the question. In summary, a chatbot like ChatGPT can answer questions in just a few sentences because it uses advanced AI technology to understand and generate human-like responses.",
+      "score": 2,
+      "failure_types": [
+        "instruction misunderstanding",
+        "repetition"
+      ],
+      "notes": "Uses 6 sentences instead of at most 3, uses overly technical phrasing for a 10-year-old, and repeats the same points."
+    },
+    {
+      "item_id": "item_17",
+      "instruction": "Why does a metal spoon feel colder than a wooden spoon when both have been lying in the same room?",
+      "input": "",
+      "good_answer": "Both are at the same temperature; metal conducts heat away from the hand much faster than wood, so it feels colder.",
+      "response": "When a metal spoon and a wooden spoon are placed in the same room, they absorb heat from the surrounding air. The metal spoon conducts this heat to its core, which is warmed up and then radiates heat through the spoon. As a result, the metal spoon feels colder than the wooden spoon. \n\nOn the other hand, the wooden spoon contains more heat-absorbing molecules, such as cellulose and lignin, which help to maintain a constant temperature within the spoon. Thus, the wooden spoon feels warmer than the metal spoon, even if it is placed in the same room.",
+      "score": 2,
+      "failure_types": [
+        "hallucination",
+        "instruction misunderstanding"
+      ],
+      "notes": "Gets the physics backwards—claims metal warms up and radiates heat while wood absorbs heat and feels warmer—and misses that it's about heat transfer from the person's hand."
+    },
+    {
+      "item_id": "item_18",
+      "instruction": "Write a Python function that takes a list of words and returns a dictionary mapping each first letter to the words that start with it.",
+      "input": "",
+      "good_answer": "A working function, e.g. loop over the words and append each to result[word[0]] (using setdefault or defaultdict); ['apple', 'avocado', 'banana'] -> {'a': ['apple', 'avocado'], 'b': ['banana']}.",
+      "response": "Here's a Python function that does just that:\n\n```python\ndef first_letters(words):\n    first_letters = {}\n    for word in words:\n        first_letters[word[0]] = word\n    return(first_letters)\n```\n\nThis function takes a list of words as its input and returns a dictionary, where each key is the first letter of each word in the list, and the corresponding value is the word itself. For example, if the input list is `['apple', 'banana', 'orange']`, the function will return `{'a': 'apple', 'b': 'banana', 'o': 'orange'}`.",
+      "score": 2,
+      "failure_types": [
+        "instruction misunderstanding"
+      ],
+      "notes": "Maps each first letter to a single word string rather than a list of words starting with that letter."
+    },
+    {
+      "item_id": "item_19",
+      "instruction": "Summarize this local news story in one sentence that mentions the town and the number of items borrowed.",
+      "input": "Last spring, the public library in Eikvik started lending more than books. Residents can now borrow drills, sewing machines, camping tents and board games for up to two weeks, using the same library card. The idea came from a survey in which many people said they owned tools they used only once or twice a year. In the first month, over 400 items were borrowed, and the library has already ordered more ladders and pressure washers because the waiting lists grew so long.",
+      "good_answer": "One sentence that names Eikvik and the 400+ borrowed items, e.g. the Eikvik library now lends tools and other items, and over 400 were borrowed in the first month.",
+      "response": "The town of Eikvik has recently started lending more items to residents, including drills, sewing machines, camping tents, and board games. The library has also received an increased number of requests for these items, and has ordered more ladders and pressure washers to meet the demand.",
+      "score": 2,
+      "failure_types": [
+        "instruction misunderstanding",
+        "incomplete response"
+      ],
+      "notes": "Mentions Eikvik, but uses two sentences instead of one and completely omits the number of items borrowed (over 400)."
+    },
+    {
+      "item_id": "item_20",
+      "instruction": "Why does a metal spoon feel colder than a wooden spoon when both have been lying in the same room?",
+      "input": "",
+      "good_answer": "Both are at the same temperature; metal conducts heat away from the hand much faster than wood, so it feels colder.",
+      "response": "When you place a metal spoon in water, you'll feel a sudden drop in temperature because the metal's material contracts and cools faster than the wood. This is because metals have a high melting point and quickly lose heat when exposed to a high temperature, while wood retains its temperature because it has a lower melting point. As the metal spoon cools, it becomes less conductive of heat, and thus your hand and arm begin to feel colder. On the other hand, wood is much more conductive of heat, so your hand and arm start to feel warmer as the metal spoon cools down. The same principle applies to many different temperatures and materials, and can explain why a metal spoon feels colder than a wooden spoon when both have been lying in the same room.",
+      "score": 1,
+      "failure_types": [
+        "hallucination",
+        "instruction misunderstanding"
+      ],
+      "notes": "Focuses on putting spoons in water instead of room temperature, and makes up false thermal/conductivity claims."
+    },
+    {
+      "item_id": "item_21",
+      "instruction": "Find the bug in this Python function and fix it.",
+      "input": "def average(numbers):\n    total = 0\n    for i in range(1, len(numbers)):\n        total += numbers[i]\n    return total / len(numbers)",
+      "good_answer": "The loop starts at index 1 and skips the first number; fix with range(len(numbers)) or sum(numbers).",
+      "response": "There is a bug in the given function `average()` that causes it to return the wrong result. The issue is with the `for` loop. It loops over the range `[1, len(numbers)]` which means it will only loop over the numbers in the range `1` to `len(numbers)`. Since we are only taking the first `len(numbers) - 1` numbers, the resulting average will be `sum(numbers[:len(numbers)-1]) / len(numbers)`. Since `len(numbers)` is always `1`, this will always return `0`. Fixing the bug will fix the function `average` to return the correct result.",
+      "score": 1,
+      "failure_types": [
+        "hallucination",
+        "incomplete response",
+        "instruction misunderstanding"
+      ],
+      "notes": "Does not provide fixed code; falsely claims len(numbers) is always 1 and that it takes the first len(numbers)-1 numbers (it skips index 0 and includes index len(numbers)-1)."
+    },
+    {
+      "item_id": "item_22",
+      "instruction": "Explain to a 10-year-old how a chatbot like ChatGPT can answer questions, in at most three sentences.",
+      "input": "",
+      "good_answer": "At most three sentences, simple words, factually correct (it learned from huge amounts of text and writes an answer by predicting one word at a time).",
+      "response": "A chatbot uses artificial intelligence to interact with humans. A chatbot is like a virtual assistant that can help users with their daily tasks, such as answering questions, providing information, and offering suggestions. ChatGPT is one example of a popular chatbot that uses advanced natural language processing and machine learning algorithms. It can understand and respond to human language, including common errors, and it can provide a variety of responses based on the context of the question. In three sentences, ChatGPT would be able to explain that it is a type of AI that uses various techniques to simulate human-like behavior and communicate with humans.",
+      "score": 2,
+      "failure_types": [
+        "instruction misunderstanding"
+      ],
+      "notes": "Uses 5 sentences instead of at most 3 and relies on technical terms rather than a simple explanation for a 10-year-old."
+    },
+    {
+      "item_id": "item_23",
+      "instruction": "Write a four-line poem about a robot that is afraid of the dark. Lines 1 and 2 must rhyme, and lines 3 and 4 must rhyme.",
+      "input": "",
+      "good_answer": "Exactly four lines, AABB rhyme scheme, about a robot afraid of the dark.",
+      "response": "In the dark, the robot trembled in fear,\nFor it was in the shadows where it feared to roam,\nThe little robot, it was scared of the dark,",
+      "score": 1,
+      "failure_types": [
+        "instruction misunderstanding",
+        "incomplete response"
+      ],
+      "notes": "Only 3 lines (cuts off mid-line), no AABB rhyme scheme, and repeats 'dark'."
+    },
+    {
+      "item_id": "item_24",
+      "instruction": "Make a 3-day study plan for a linear algebra exam. Use exactly one bullet point per day.",
+      "input": "",
+      "good_answer": "Exactly three bullet points, one per day, in a sensible order (e.g. vectors/matrices, then systems/determinants, then eigenvalues and practice exam).",
+      "response": "Day 1: Review the material from the previous week and prepare for the exam. Focus on the concepts that you found most challenging and review them in detail. Make sure to understand the definitions, theorems, and examples.\n\nDay 2: Review the material from the previous day and prepare for the exam. Focus on the concepts that you found most challenging and review them in detail. Make sure to understand the definitions, theorems, and examples.\n\nDay 3: Review the material from the previous two days and prepare for the exam. Focus on the concepts that you found most challenging and review them in detail. Make sure to understand the definitions, theorems, and examples.\n\nRemember to take breaks and stay hydrated throughout the day.",
+      "score": 2,
+      "failure_types": [
+        "instruction misunderstanding",
+        "repetition"
+      ],
+      "notes": "Covers 3 days, but does not use bullet points, omits linear algebra topics, and copy-pastes nearly identical text across all three days."
+    },
+    {
+      "item_id": "item_25",
+      "instruction": "Anna is taller than Ben. Ben is taller than Clara. Clara is taller than David. Who is the second shortest? Explain your reasoning.",
+      "input": "",
+      "good_answer": "Clara. Order from tallest: Anna > Ben > Clara > David, so David is shortest and Clara second shortest.",
+      "response": "To determine the second shortest person, we need to find the shortest among the three groups - Anna, Ben, and Clara. Anna is taller than Ben, so she must be the second shortest person. Ben is taller than Clara, so Clara must be the second shortest person. Finally, David is taller than Clara, so we can conclude that Clara is the second shortest person.",
+      "score": 2,
+      "failure_types": [
+        "instruction misunderstanding"
+      ],
+      "notes": "Ends up with the right person (Clara), but the reasoning is contradictory and wrong (claims Anna is second shortest, then says David is taller than Clara)."
+    },
+    {
+      "item_id": "item_26",
+      "instruction": "Anna is taller than Ben. Ben is taller than Clara. Clara is taller than David. Who is the second shortest? Explain your reasoning.",
+      "input": "",
+      "good_answer": "Clara. Order from tallest: Anna > Ben > Clara > David, so David is shortest and Clara second shortest.",
+      "response": "To determine the second shortest person, we need to know how Anna, Ben, and David are related to Clara. Here's how it can be shown:\n\n1. Anna is taller than Ben - True\n2. Ben is taller than Clara - True\n3. Clara is taller than David - True\n\nTherefore, the shortest person is Clara.",
+      "score": 1,
+      "failure_types": [
+        "instruction misunderstanding"
+      ],
+      "notes": "Correctly lists the inequalities, but concludes Clara is the shortest person instead of the second shortest (David is shortest)."
+    },
+    {
+      "item_id": "item_27",
+      "instruction": "List every date in the email together with what happens on that date. Return the answer as a JSON list with the keys \"date\" and \"event\".",
+      "input": "Hi team,\n\nQuick update on the website redesign. The first draft of the new design must be ready by March 3. We will present it to the client on March 10, and the final version goes live on April 1. Let me know if any of these dates are a problem.\n\nBest,\nMaria",
+      "good_answer": "Valid JSON with exactly three entries: March 3 (first draft ready), March 10 (client presentation), April 1 (final version goes live).",
+      "response": "[\"2019-02-21\",\"Hi team. Quick update on the website redesign. The first draft of the new design must be ready by March 3. We will present it to the client on March 10, and the final version goes live on April 1. Let me know if any of these dates are a problem.\",\"maria\"]",
+      "score": 1,
+      "failure_types": [
+        "incomplete response",
+        "hallucination",
+        "instruction misunderstanding"
+      ],
+      "notes": "Returns a JSON list of three plain strings instead of date/event objects, invents the date 2019-02-21, copies the whole email as one string, and never lists March 3, March 10 or April 1."
+    },
+    {
+      "item_id": "item_28",
+      "instruction": "Why does a metal spoon feel colder than a wooden spoon when both have been lying in the same room?",
+      "input": "",
+      "good_answer": "Both are at the same temperature; metal conducts heat away from the hand much faster than wood, so it feels colder.",
+      "response": "When a metal spoon and a wooden spoon are placed in the same room, the metal spoon will feel colder than the wooden spoon because the metal spoon is made of a material that conducts heat more efficiently than wood. This is because metals have a higher thermal conductivity than wood, which means that heat can easily flow through the metal, transferring it to the surrounding air. On the other hand, wood is a poor conductor of heat, so it takes longer for the heat to transfer from the spoon to the air.",
+      "score": 3,
+      "failure_types": [
+        "instruction misunderstanding"
+      ],
+      "notes": "Correctly notes metal has higher thermal conductivity than wood, but attributes it to heat transferring to the surrounding air rather than drawing heat away from the person's hand."
+    },
+    {
+      "item_id": "item_29",
+      "instruction": "Write a four-line poem about a robot that is afraid of the dark. Lines 1 and 2 must rhyme, and lines 3 and 4 must rhyme.",
+      "input": "",
+      "good_answer": "Exactly four lines, AABB rhyme scheme, about a robot afraid of the dark.",
+      "response": "In the dark, the robot trembles, afraid of the unknown. \nIts circuits hum, its lights flicker, as it waits for the dawn. \nBut the robot's heart is strong, and it will not fear the dark.",
+      "score": 1,
+      "failure_types": [
+        "instruction misunderstanding"
+      ],
+      "notes": "Only 3 lines instead of 4, does not follow an AABB rhyme scheme (unknown/dawn/dark), and ends by saying the robot will not fear the dark."
+    },
+    {
+      "item_id": "item_30",
+      "instruction": "Summarize this local news story in one sentence that mentions the town and the number of items borrowed.",
+      "input": "Last spring, the public library in Eikvik started lending more than books. Residents can now borrow drills, sewing machines, camping tents and board games for up to two weeks, using the same library card. The idea came from a survey in which many people said they owned tools they used only once or twice a year. In the first month, over 400 items were borrowed, and the library has already ordered more ladders and pressure washers because the waiting lists grew so long.",
+      "good_answer": "One sentence that names Eikvik and the 400+ borrowed items, e.g. the Eikvik library now lends tools and other items, and over 400 were borrowed in the first month.",
+      "response": "Residents can borrow ladders, pressure washers, tents and board games for up to two weeks using the same library card.",
+      "score": 2,
+      "failure_types": [
+        "instruction misunderstanding",
+        "incomplete response"
+      ],
+      "notes": "Uses one sentence, but leaves out both the town name (Eikvik) and the number of items borrowed (over 400)."
+    }
+  ]
+}

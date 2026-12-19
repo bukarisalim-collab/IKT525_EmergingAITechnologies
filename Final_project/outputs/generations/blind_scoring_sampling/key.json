@@ -1,0 +1,122 @@
+{
+  "item_01": {
+    "example_id": "ood_07",
+    "strategy": "temperature_0.7"
+  },
+  "item_02": {
+    "example_id": "ood_05",
+    "strategy": "top_p_0.9"
+  },
+  "item_03": {
+    "example_id": "ood_04",
+    "strategy": "temperature_0.7"
+  },
+  "item_04": {
+    "example_id": "ood_09",
+    "strategy": "top_p_0.9"
+  },
+  "item_05": {
+    "example_id": "ood_08",
+    "strategy": "temperature_0.7"
+  },
+  "item_06": {
+    "example_id": "ood_03",
+    "strategy": "greedy"
+  },
+  "item_07": {
+    "example_id": "ood_02",
+    "strategy": "top_p_0.9"
+  },
+  "item_08": {
+    "example_id": "ood_05",
+    "strategy": "greedy"
+  },
+  "item_09": {
+    "example_id": "ood_04",
+    "strategy": "top_p_0.9"
+  },
+  "item_10": {
+    "example_id": "ood_06",
+    "strategy": "greedy"
+  },
+  "item_11": {
+    "example_id": "ood_04",
+    "strategy": "greedy"
+  },
+  "item_12": {
+    "example_id": "ood_09",
+    "strategy": "temperature_0.7"
+  },
+  "item_13": {
+    "example_id": "ood_10",
+    "strategy": "top_p_0.9"
+  },
+  "item_14": {
+    "example_id": "ood_08",
+    "strategy": "greedy"
+  },
+  "item_15": {
+    "example_id": "ood_06",
+    "strategy": "temperature_0.7"
+  },
+  "item_16": {
+    "example_id": "ood_10",
+    "strategy": "greedy"
+  },
+  "item_17": {
+    "example_id": "ood_01",
+    "strategy": "temperature_0.7"
+  },
+  "item_18": {
+    "example_id": "ood_05",
+    "strategy": "temperature_0.7"
+  },
+  "item_19": {
+    "example_id": "ood_07",
+    "strategy": "greedy"
+  },
+  "item_20": {
+    "example_id": "ood_01",
+    "strategy": "top_p_0.9"
+  },
+  "item_21": {
+    "example_id": "ood_06",
+    "strategy": "top_p_0.9"
+  },
+  "item_22": {
+    "example_id": "ood_10",
+    "strategy": "temperature_0.7"
+  },
+  "item_23": {
+    "example_id": "ood_02",
+    "strategy": "temperature_0.7"
+  },
+  "item_24": {
+    "example_id": "ood_09",
+    "strategy": "greedy"
+  },
+  "item_25": {
+    "example_id": "ood_03",
+    "strategy": "temperature_0.7"
+  },
+  "item_26": {
+    "example_id": "ood_03",
+    "strategy": "top_p_0.9"
+  },
+  "item_27": {
+    "example_id": "ood_08",
+    "strategy": "top_p_0.9"
+  },
+  "item_28": {
+    "example_id": "ood_01",
+    "strategy": "greedy"
+  },
+  "item_29": {
+    "example_id": "ood_02",
+    "strategy": "greedy"
+  },
+  "item_30": {
+    "example_id": "ood_07",
+    "strategy": "top_p_0.9"
+  }
+}

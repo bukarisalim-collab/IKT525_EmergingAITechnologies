@@ -1,0 +1,82 @@
+{
+  "item_01": {
+    "example_id": "test_0096",
+    "model": "fine_tuned_model"
+  },
+  "item_02": {
+    "example_id": "test_0135",
+    "model": "fine_tuned_model"
+  },
+  "item_03": {
+    "example_id": "test_0013",
+    "model": "base_model"
+  },
+  "item_04": {
+    "example_id": "test_0135",
+    "model": "base_model"
+  },
+  "item_05": {
+    "example_id": "test_0003",
+    "model": "fine_tuned_model"
+  },
+  "item_06": {
+    "example_id": "test_0005",
+    "model": "fine_tuned_model"
+  },
+  "item_07": {
+    "example_id": "test_0013",
+    "model": "fine_tuned_model"
+  },
+  "item_08": {
+    "example_id": "test_0096",
+    "model": "base_model"
+  },
+  "item_09": {
+    "example_id": "test_0032",
+    "model": "base_model"
+  },
+  "item_10": {
+    "example_id": "test_0005",
+    "model": "base_model"
+  },
+  "item_11": {
+    "example_id": "test_0035",
+    "model": "fine_tuned_model"
+  },
+  "item_12": {
+    "example_id": "test_0195",
+    "model": "base_model"
+  },
+  "item_13": {
+    "example_id": "test_0160",
+    "model": "fine_tuned_model"
+  },
+  "item_14": {
+    "example_id": "test_0195",
+    "model": "fine_tuned_model"
+  },
+  "item_15": {
+    "example_id": "test_0025",
+    "model": "base_model"
+  },
+  "item_16": {
+    "example_id": "test_0035",
+    "model": "base_model"
+  },
+  "item_17": {
+    "example_id": "test_0032",
+    "model": "fine_tuned_model"
+  },
+  "item_18": {
+    "example_id": "test_0003",
+    "model": "base_model"
+  },
+  "item_19": {
+    "example_id": "test_0160",
+    "model": "base_model"
+  },
+  "item_20": {
+    "example_id": "test_0025",
+    "model": "fine_tuned_model"
+  }
+}
